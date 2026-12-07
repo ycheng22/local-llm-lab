@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.json",
+    "sha256": "cb3026fa7770faf83b270ab2b9361410b21cd080ddec511c9408fa80febdba1c",
+    "bytes": 3809
+  },
+  "artifact": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.html",
+    "sha256": "5636617258a4ba962b52d284f46b747364317a67a77d6af78b66b0b3dcde5a5a",
+    "bytes": 932490
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.finalize.json",
+    "summaryReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3775,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

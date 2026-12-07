@@ -1,0 +1,212 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Kaggle v2 sessions, in the order they ran",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "legend": {
+   "mode": "hidden"
+  },
+  "output": "kaggle_v2/docs/diagrams/v2-sessions.html"
+ },
+ "lanes": [
+  {
+   "id": "rl",
+   "label": "Code: reward"
+  },
+  {
+   "id": "base",
+   "label": "Foundation"
+  },
+  {
+   "id": "code",
+   "label": "Code: imitate"
+  },
+  {
+   "id": "fin",
+   "label": "Fintech"
+  },
+  {
+   "id": "final",
+   "label": "Evidence"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p0",
+   "label": "Prepare and measure",
+   "fromCol": 0,
+   "toCol": 2
+  },
+  {
+   "id": "p1",
+   "label": "Train, tune on dev",
+   "fromCol": 3,
+   "toCol": 4,
+   "variant": "emphasis"
+  },
+  {
+   "id": "p2",
+   "label": "Test once",
+   "fromCol": 5,
+   "toCol": 5
+  }
+ ],
+ "mainPath": [
+  "setup",
+  "gates",
+  "samples",
+  "imitation",
+  "combine",
+  "test"
+ ],
+ "nodes": [
+  {
+   "id": "setup",
+   "lane": "base",
+   "col": 0,
+   "type": "database",
+   "label": "Cache and data",
+   "sublabel": "CPU: weights, hashed splits"
+  },
+  {
+   "id": "gates",
+   "lane": "base",
+   "col": 1,
+   "type": "security",
+   "label": "G-00, G-01",
+   "sublabel": "4.0 h, smoke, baselines, gates"
+  },
+  {
+   "id": "samples",
+   "lane": "base",
+   "col": 2,
+   "type": "security",
+   "label": "G-02 samples",
+   "sublabel": "3.2 h, verified answers, G3"
+  },
+  {
+   "id": "imitation",
+   "lane": "code",
+   "col": 3,
+   "type": "backend",
+   "label": "G-03 imitation",
+   "sublabel": "6.7 h, S1 S2 D1 grid, P1"
+  },
+  {
+   "id": "grpo",
+   "lane": "rl",
+   "col": 3,
+   "type": "messagebus",
+   "label": "G-05 to G-07 GRPO",
+   "sublabel": "8.1 h, R1 and M1, 3 seeds"
+  },
+  {
+   "id": "combine",
+   "lane": "code",
+   "col": 4,
+   "type": "messagebus",
+   "label": "G-08 to G-10 seeds",
+   "sublabel": "6.5 h, S1 D1 seeds, C1"
+  },
+  {
+   "id": "fintech",
+   "lane": "fin",
+   "col": 4,
+   "type": "backend",
+   "label": "G-10 to G-13 fintech",
+   "sublabel": "12.8 h, F1 F2 F3, K cut"
+  },
+  {
+   "id": "test",
+   "lane": "final",
+   "col": 5,
+   "type": "backend",
+   "label": "Freeze, then G-14, G-15",
+   "sublabel": "22 runs hashed, 6.2 h test"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "setup",
+   "to": "gates",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "gates",
+   "to": "samples",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "samples",
+   "to": "imitation",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "samples",
+   "to": "grpo",
+   "variant": "default"
+  },
+  {
+   "id": "e6",
+   "from": "imitation",
+   "to": "combine",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e7",
+   "from": "samples",
+   "to": "fintech",
+   "variant": "default"
+  },
+  {
+   "id": "e8",
+   "from": "combine",
+   "to": "test",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e9",
+   "from": "grpo",
+   "to": "test",
+   "variant": "default"
+  },
+  {
+   "id": "e10",
+   "from": "fintech",
+   "to": "test",
+   "variant": "default"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Every session follows one loop",
+   "items": [
+    "Build the notebook, push it, run it offline on 2 T4s",
+    "Pull outputs, score on CPU, log, check the gate"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Gates changed the plan",
+   "items": [
+    "G2 failed: on-policy distillation was dropped",
+    "G5 missed: every GRPO arm ran 150 steps"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Then on CPU, no GPU",
+   "items": [
+    "Statistics, cross-checks and figures",
+    "Report, blog and the released adapter"
+   ]
+  }
+ ]
+}

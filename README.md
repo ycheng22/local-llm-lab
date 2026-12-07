@@ -1,109 +1,253 @@
-# Local LLM Lab: Small-Model RL for Code
+# Local LLM Lab
 
-**Can a 2B-parameter model get meaningfully better at writing verified Python code using only free-tier compute, and which intervention gives the most gain per GPU hour?**
+## Teaching a 2B model to write verified code on 47.5 free GPU hours
 
-A reproducible research framework that post-trains **Qwen3.5-2B** with GRPO (reinforcement learning from unit-test rewards), compares it against SFT, hard-example mining, test-time scaling, tool-using agents and a 4B model, and reports every result with confidence intervals. The whole study ran on Kaggle's free T4 GPUs in **about 23.8 GPU hours**.
+We post-trained **Qwen3.5-2B** with five methods: fine-tuning on reference solutions, fine-tuning on its own verified answers, distillation from a 4B teacher, preference learning and reinforcement learning from unit tests. Everything ran on free Kaggle T4 GPUs. Every configuration was frozen before the test sets were opened, and each one was then evaluated once. The best recipe, distillation followed by GRPO, lifts MBPP+ Pass@1 from **43.0% to 53.5%**. That closes about half of the gap to the 4B teacher (63.4%).
 
-![MBPP held-out Pass@1 by model](reports/figures_final/f1_pass_at_1_models.png)
+| Student | Teacher | Compute | Test sets | Result |
+| :--- | :--- | :--- | :--- | :--- |
+| Qwen3.5-2B, LoRA r16 | Qwen3.5-4B, non-thinking | 47.5 T4 GPU hours, free tier | MBPP+, HumanEval+, FinQA, TAT-QA | 22 frozen runs, 5 pre-registered claims |
 
-## Headline results
+![MBPP+ test Pass@1 by training method](kaggle_v2/reports/figures/p7_code_test.png)
 
-Held-out MBPP, 100 frozen tasks, 8 samples per task, temperature 0.7, 384-token cap.
+## Highlights
 
-| Model | Pass@1 | Pass@4 | Pass@8 | Train GPU h |
-| :--- | ---: | ---: | ---: | ---: |
-| Qwen3.5-2B base | 40.6% | 61.4% | 69.0% | - |
-| 2B + SFT | 39.0% | 57.6% | 65.0% | 0.16 |
-| 2B + GRPO (mean of 3 seeds) | **55.4% ± 3.3** | 71.8% | 76.0% | ~2.5 each |
-| Qwen3.5-4B base (384-token cap, lower bound) | 53.8% | 66.2% | 69.0% | - |
+- **Distillation, then GRPO, is the best 2B recipe.** C1 reaches 53.5% on MBPP+, +10.5 points over the base model. It beats GRPO alone in all three seeds.
+- **Whose answers you imitate matters more than whether you imitate.** Fine-tuning on MBPP's human reference solutions did not help (-2.7 pt). Fine-tuning on the 4B's *verified* answers gained +9.2 pt.
+- **GRPO with a pass/fail unit-test reward is the best buy:** +7.7 pt for 1.3 GPU hours, the most gain per GPU hour of any code method.
+- **The gains transfer and cost nothing elsewhere.** Trained arms gain about +5 pt on HumanEval+, which was never trained on, and leave FinQA unchanged.
+- **On fintech, SFT beats RL.** SFT on FinQA rationales reaches the 4B's level. Templated rationales, however, made the model forget how to code (-13.7 pt on MBPP+).
+- **Negative results are reported too.** DPO collapsed, mining did not help, and thinking mode did not help the 2B. The regulation-knowledge track was cut by its own quality rule.
 
-- **RL with unit-test rewards works:** +14.8 Pass@1 points over base across three seeds (range +11 to +18), about 6 points per training GPU hour. The first run's +17.9 was the best seed, so it is not the number to quote.
-- **SFT first does not help:** it was 1.6 points below base, and GRPO started from the SFT checkpoint was far worse than GRPO from base.
-- **Train or sample?** One GRPO sample is worth about four base samples chosen with the visible test, and the trained model stays ahead at equal k.
-- **Hard-example mining ties random selection:** it cut wasted groups from 61% to 40%, but 97 random tasks matched all 256 (-2.8 points, within seed noise).
-- **Agents help at 4B, not 2B:** a tool loop with test feedback gave +23 points at 4B (39 tasks) and no significant change at 2B.
-- **The gain is task-style specific:** it survives renaming functions (+13 points) but **does not transfer to HumanEval** (+2.4 points, CI [-0.8, +5.5]).
-- **Bigger still wins:** the 4B model is about 27 points above 2B base at an adequate token cap. GRPO closes more than half of that gap. 4B GRPO was a no-go (8.9 projected hours against a 5 h budget).
+### Pre-registered comparisons
 
-![Pass@1 gain per training GPU hour](reports/figures_final/f2_roi.png)
+These five comparisons were fixed before any run. They use the test set, a paired bootstrap over tasks and Holm correction across the five.
 
-> **Erratum (2026-11-30):** the 4B model ran in thinking mode and the 2B model did not (different chat-template defaults), so every 4B-vs-2B statement on this page, including the agent result, mixes model size with thinking mode and should not be quoted. The 2B-vs-2B results are unaffected. Details: [v1 errata](docs/EXPERIMENT_LOG.md#v1-errata-logged-2026-11-30-found-while-designing-v2-v1-is-closed-and-was-not-re-run).
+| | Comparison | Gain [95% CI] | Holm p | Same sign in all 3 seeds | Verdict |
+| :--- | :--- | :--- | ---: | :---: | :--- |
+| H1 | SFT on reference solutions (S1) vs base | -2.7 pt [-5.5, +0.1] | 0.062 | yes | not shown |
+| H2 | Distillation from verified 4B answers (D1) vs S1 | **+11.9 pt** [+8.9, +14.9] | <0.001 | yes | holds |
+| H3 | GRPO from base (R1) vs base | **+7.7 pt** [+5.8, +9.6] | <0.001 | yes | holds |
+| H4 | GRPO from D1 (C1) vs R1 | **+2.8 pt** [+0.4, +5.3] | 0.040 | yes | holds |
+| H5 | GRPO on FinQA (F3) vs base | **+3.0 pt** [+1.1, +4.8] | 0.005 | yes | holds |
 
-> **v2 complete (2026-12-06):** all phases are done; the full write-up is in the [v2 report](kaggle_v2/REPORT.md), with an [8-post blog series](kaggle_v2/blog/README.md). Frozen test sets, Qwen3.5-2B, non-thinking, MBPP+ Pass@1 (378 tasks, n=8; three seeds per headline arm). Base 2B 43.0%, 4B 63.4%. Distillation from verified 4B answers (D1) 52.1%, +11.9 pt over fine-tuning on the dataset's reference solutions (S1, 40.3%, which is -2.7 pt against the base; not significant after Holm). GRPO with a unit-test reward (R1) 50.7%, +7.7 pt over the base. GRPO started from D1 (C1) 53.5%, +2.8 pt over R1 [+0.4, +5.3]. All four headline claims H2-H5 survive the Holm correction, with the same sign in every seed. On HumanEval+ (OOD), every trained arm except S1 and DPO gains about +5 pt. On FinQA (base 64.8%, 4B 75.1%): GRPO (F3) 67.8%, +3.0 pt; SFT on gold-program rationales (F1) 75.2% and on verified 4B rationales (F2) 73.4%, one seed each. F1 loses 5.1 pt on TAT-QA and 13.7 pt on MBPP+, while F2 and F3 lose nothing. Code training leaves FinQA unchanged. One untuned DPO run collapsed into overlong answers (-12.9 pt), and thinking mode does not help the 2B. The regulation-knowledge track was cut (14% of its model-written questions were wrong). Per GPU hour, GRPO from the base (+7.7 pt for 1.3 h) was the best buy; the whole study used 47.5 free T4 hours. See the [report](kaggle_v2/REPORT.md), [plan](kaggle_v2/PLAN.md) and [log](kaggle_v2/docs/LOG.md).
+H1–H4 use MBPP+ Pass@1 (378 tasks, 8 samples each). H5 uses FinQA accuracy (400 questions, 4 samples each).
 
-Limitations are listed [below](#limitations); please read them before quoting any number.
+---
 
-## What makes it trustworthy
-
-- **Frozen, hashed data.** The held-out set is never modified. Every data file's SHA-256 is in [`MANIFEST.sha256`](kaggle/datasets/llm-lab-data/MANIFEST.sha256), with leakage audits between train, dev and test.
-- **Statistics, not point estimates.** Paired bootstrap confidence intervals, unbiased Pass@k, and three training seeds, so the gap that counts is the one larger than seed noise (3.3 points).
-- **Sandboxed execution.** Generated code never runs on the host. It runs in an ephemeral Kaggle container with CPU, memory and time limits (network access was enabled in v1; see the errata).
-- **Reward is only unit tests.** One reward term (all tests pass), no shaping.
-- **Every run is reproducible.** Unique experiment IDs, saved configs, recorded parent checkpoints, and a notebook generator per experiment.
-- **Mistakes are documented.** An early local prototype used a prompt that never named the function the tests call, so its MBPP numbers were invalid. The Kaggle re-run found and fixed this (base Pass@1 went from 2.9% to 40.6%). A hidden 90% truncation of 4B outputs briefly reversed a conclusion until it was caught. Both are written up.
-
-## Experiments
-
-| Question | Experiment | Result |
-| :--- | :--- | :--- |
-| Baseline capability | NB 03 | 2B 40.6% / 4B 53.8% (384 cap) |
-| Does SFT help? | NB 04-05 | No (39.0%) |
-| Does GRPO help? | NB 06-07, seeds 42/43/44 | +14.8 pt, std 3.3 |
-| Does mining help? | NB 08, x06 | Tie with random |
-| Sample or train? | NB 09, 09b | 1 GRPO sample ≈ 4 base samples |
-| Do agents help? | NB 10-11 | 4B yes (+23), 2B no |
-| Generalisation | x02 HumanEval, x07 renaming | Renaming ok, HumanEval no |
-| Token-cap confound | x03, x04 | 4B +15 pt at 768 tokens, 2B none |
-| Train 4B with GRPO? | x08s | No-go (about 9 h vs 5 h budget) |
-
-## Repository layout
+## Repository at a glance
 
 ```text
-kaggle/
-  datasets/llm-lab-utils/   shared library: verifier, evaluator, GRPO/SFT helpers, metrics
-  datasets/llm-lab-data/    frozen data + SHA-256 manifest
-  kernels/                  generated Kaggle notebooks (one folder per experiment)
-  tools/                    notebook generators, dashboard and analysis scripts
-  scripts/                  sync / push / pull helpers for the Kaggle CLI
-  tests/                    unit tests (23)
-reports/                    final_results.{csv,md,json} and figures
-docs/
-  blog/                     9-part write-up of the study
-  EXPERIMENT_LOG.md         full per-phase log with every metric
-  kaggle_migration_plan.md  plan and change log
-src/llm_lab/                original local-GPU prototype (Phases 0-6)
+kaggle_v2/              The current study. Start here.
+  README.md             Beginner's guide: concepts, code map, step-by-step learning path
+  PLAN.md  STEPS.md     The plan (questions, arms, budget, gates) and its ordered steps
+  REPORT.md             Full report
+  lib/lab2/             Shared library: verifier, generation, SFT, DPO, GRPO, statistics
+  tools/                Notebook generators (build_*.py) and analysis scripts
+  kernels/              Generated Kaggle notebooks, one folder per session
+  data/                 Frozen, hashed datasets (read-only)
+  train_sets/           Training sets built from verified samples
+  adapters/             Configs and hashes of the 22 frozen runs
+  reports/              Result JSON files and figures
+  docs/LOG.md           Session-by-session log with every metric
+  blog/                 Eight-post write-up
+  release/              Released adapter and model card
+kaggle/                 v1 study (closed; kept as history)
+src/llm_lab/            First local-GPU prototype
+docs/                   v1 proposal, plans, experiment log and blog
+reports/                v1 results and figures
+AGENTS.md               Lab rules every experiment follows
 ```
+
+`notebooks/`, `configs/`, `scripts/`, `tests/` and `scratch/` belong to the local prototype.
+
+## Why there is a v2
+
+The first study (v1) reported a +17.9 point gain from GRPO. An audit before v2 found five problems, and each one could change a conclusion. Each became a design rule for v2.
+
+| v1 problem | v2 rule |
+| :--- | :--- |
+| The 4B ran in thinking mode and the 2B did not | `enable_thinking` has no default; every config and result records it |
+| The model's code ran in the same process as its tests | Expected outputs never enter the candidate's process |
+| 100 test tasks gave about ±6 pt intervals | 378 MBPP+ tasks, paired bootstrap, Holm correction |
+| One seed per arm; the first GRPO seed was the luckiest | Three seeds for every headline arm; a claim needs the same sign in each |
+| No transfer to HumanEval; a weak SFT baseline | HumanEval+ is a headline metric; completion-only SFT with a tuned learning rate |
+
+Details: [What v1 got wrong](kaggle_v2/blog/01_what_v1_got_wrong.md) and the [v1 errata](docs/EXPERIMENT_LOG.md#v1-errata-logged-2026-11-30-found-while-designing-v2-v1-is-closed-and-was-not-re-run).
+
+## How the lab works
+
+![Kaggle v2 experiment flow](kaggle_v2/docs/diagrams/v2-flow.svg)
+
+**One question, two domains.** *Given about 60 free GPU hours, what improves a 2B model most: imitating data, imitating its own verified answers, imitating a larger model, learning from preferences, or learning from rewards?* Code is the main track, where every method runs. Fintech tests whether the same methods carry over to a new domain.
+
+**The rules every run follows.**
+
+- **Frozen data.** Splits are made once, hashed in [`MANIFEST.sha256`](kaggle_v2/data/MANIFEST.sha256) and never edited. Training data is deduplicated against every test set.
+- **Tune on dev, test once.** All 22 configurations and adapter hashes went into [`frozen_runs.json`](kaggle_v2/reports/frozen_runs.json) before any test set was opened.
+- **A verifier that is hard to fool.** Generated code runs in a sandboxed child process that never sees the expected answers. Each notebook first runs 29 attack cases, such as fake success messages, early exits and reading the test file, and all of them must fail.
+- **One reward term.** All unit tests pass (code), or the answer is within 1% of gold (FinQA). No reward shaping.
+- **Gates.** Measured checks decide the plan before money is spent. For example, G1 required the teacher to beat the student by at least 8 points.
+
+**One session, one loop.** Each GPU session is a Kaggle notebook. Its life cycle:
+
+1. **Generate** the notebook from a Python builder: `tools/build_*.py` writes `kernels/<session>/`.
+2. **Push** it with `scripts/kg.sh push`. It runs on 2 T4 GPUs with internet off, and each GPU works through its own queue of jobs (`lab2.session`).
+3. **Pull** the outputs to a new folder; nothing is overwritten.
+4. **Score** on CPU. A twin notebook (`*-score`, built by `tools/build_score.py`) runs every answer in the sandbox.
+5. **Log** the hours and metrics in [docs/LOG.md](kaggle_v2/docs/LOG.md), apply the gate, and plan the next session.
+
+## The workflow, notebook by notebook
+
+![Kaggle v2 sessions in the order they ran](kaggle_v2/docs/diagrams/v2-sessions.svg)
+
+The study ran as 18 GPU notebooks and a few CPU notebooks over six days (2026-12-01 to 12-06). Each row links to the generated notebooks.
+
+| Stage | Notebooks | GPU h | What it did | What we learned or decided |
+| :--- | :--- | ---: | :--- | :--- |
+| **0. Cache** | [startup-cache](kaggle_v2/kernels/v2-startup-cache/), [hello](kaggle_v2/kernels/v2-hello/), [vllm-wheels](kaggle_v2/kernels/v2-vllm-wheels/) | CPU | Pinned packages and both models (about 14 GB) cached as Kaggle datasets | GPU notebooks can run offline |
+| **1. Data** | [data-fetch](kaggle_v2/kernels/v2-data-fetch/), [data-audit](kaggle_v2/kernels/v2-data-audit/) | CPU | Pinned downloads; every reference solution run in the sandbox; leakage audit, splits and hashes | Test sets frozen and read-only |
+| **G-00 Smoke** | [g00-smoke](kaggle_v2/kernels/v2-g00-smoke/), [g00b-smoke](kaggle_v2/kernels/v2-g00b-smoke/) | 1.5 | Verifier attacks, batching parity, distillation and GRPO timing, vLLM trial | 29 of 29 attacks blocked. On-policy distillation dropped (G2). GRPO cut to 150 steps (G5). vLLM about 6x faster |
+| **G-01 Baselines** | [g01-baselines](kaggle_v2/kernels/v2-g01-baselines/) | 2.5 | 2B and 4B with thinking on and off, code and FinQA, on dev | 4B leads by +17.8 pt and becomes the teacher (G1). Thinking hurts the 2B (-11.8 pt) |
+| **G-02 Samples** | [g02-samples](kaggle_v2/kernels/v2-g02-samples/) | 3.2 | 8 answers per training prompt from the 2B, 4 from the 4B; verified on CPU | 1,754 prompts shared by S1, S2 and D1 (G3); 1,263 DPO pairs; 1,565 FinQA rationales |
+| **G-03 Imitation** | [g03-imitation](kaggle_v2/kernels/v2-g03-imitation/), [g03b-imitation](kaggle_v2/kernels/v2-g03b-imitation/) | 6.7 | S1, S2 and D1 at three learning rates each, plus DPO (P1) | Winners frozen by dev score. Training on the 4B's answers leads (+6.6 pt on dev) |
+| **G-05 to G-07 GRPO** | [g05-r1](kaggle_v2/kernels/v2-g05-r1/), [g06-grpo](kaggle_v2/kernels/v2-g06-grpo/), [g07-m1](kaggle_v2/kernels/v2-g07-m1/) | 8.1 | GRPO from base (R1), and on prompts of medium difficulty (M1), 3 seeds each | Both gain; mining adds nothing over R1 |
+| **G-08 to G-10 Seeds and C1** | [g08-seeds](kaggle_v2/kernels/v2-g08-seeds/), [g09-c1](kaggle_v2/kernels/v2-g09-c1/), [g10-grpo](kaggle_v2/kernels/v2-g10-grpo/) | 6.5 | Seeds 43 and 44 for S1 and D1; GRPO starting from D1 (C1) | C1 is the best arm on dev (57.1%, seed 42) |
+| **G-10 to G-13 Fintech** | [g10t-timing](kaggle_v2/kernels/v2-g10t-timing/), [g11-f3](kaggle_v2/kernels/v2-g11-f3/), [g12-fin-sft](kaggle_v2/kernels/v2-g12-fin-sft/), [g13-f3-k](kaggle_v2/kernels/v2-g13-f3-k/) | 12.8 | FinQA GRPO (F3, 3 seeds), FinQA SFT (F1, F2), regulation-knowledge track | F3's first run ran out of memory, so the wrapper was fixed and the run repeated. K track cut: 7 of 50 questions were wrong |
+| **Freeze** | [`tools/freeze.py`](kaggle_v2/tools/freeze.py) | CPU | 22 configs and adapter hashes recorded | Nothing can be retuned after this |
+| **G-14, G-15 Test** | [g14-test-code](kaggle_v2/kernels/v2-g14-test-code/), [g14b-fin-g15](kaggle_v2/kernels/v2-g14b-fin-g15/) | 6.2 | Every arm, once, on MBPP+, HumanEval+, FinQA and TAT-QA | H2–H5 hold; H1 not shown |
+| **Analysis** | [`analyze_test.py`](kaggle_v2/tools/analyze_test.py), [`phase7.py`](kaggle_v2/tools/phase7.py) | CPU | Statistics, cross-checks, figures | This report, the blog and the release |
+
+Every GPU notebook has a CPU scoring twin with the same name and `-score` added (for example [g05-score](kaggle_v2/kernels/v2-g05-score/)). Plan changes were written to [PLAN section 12](kaggle_v2/PLAN.md#12-change-log) before the affected run.
+
+---
+
+## Report
+
+### Code: what each method buys
+
+| Arm | Method | Seeds | MBPP+ Pass@1 | Pass@8 | vs base | HumanEval+ (OOD) | vs base |
+| :--- | :--- | :---: | ---: | ---: | :--- | ---: | :--- |
+| Base 2B | | | 43.0% | 67.7% | | 45.7% | |
+| S1 | SFT on human reference solutions | 3 | 40.3% | 63.6% | -2.7 | 40.0% | -5.7 |
+| S2 | SFT on its own verified answers | 1 | 48.9% | 68.3% | +6.0 | 51.2% | +5.5 |
+| D1 | SFT on verified 4B answers (distillation) | 3 | 52.1% | 69.8% | +9.2 | 51.2% | +5.5 |
+| P1 | DPO on pass/fail pairs | 1 | 30.1% | 54.5% | -12.9 | 26.4% | -19.4 |
+| R1 | GRPO from base, unit-test reward | 3 | 50.7% | 69.3% | +7.7 | 50.7% | +5.0 |
+| M1 | R1 on medium-difficulty prompts | 3 | 49.8% | 68.9% | +6.8 | 50.3% | +4.5 |
+| **C1** | **GRPO from D1** | 3 | **53.5%** | 70.7% | **+10.5** | 50.5% | +4.7 |
+| 4B teacher | | | 63.4% | 78.0% | +20.5 | 75.3% | +29.6 |
+
+- **The source of the answers matters.** S1, S2 and D1 trained on the same 1,754 prompts. The only difference is who wrote the answers: a human, the 2B itself (verified), or the 4B (verified).
+- **Imitation and RL add up.** C1 beats R1 in every seed.
+- **Gains transfer, rankings do not.** Every arm trained on verified answers or rewards gains about +5 pt on HumanEval+.
+- **Mining did not help.** M1 minus R1 is -0.9 pt [-2.0, +0.3].
+- **Thinking does not help the 2B.** On 120 tasks, the 2B scores 45.0% with thinking on and with it off. On dev, 34% of its thinking runs never finish thinking within 2,048 tokens.
+
+### Fintech: skill transfers, and so can forgetting
+
+![FinQA, TAT-QA and MBPP+ for the fintech arms](kaggle_v2/reports/figures/p7_fintech_test.png)
+
+| Arm | Method | Seeds | FinQA | TAT-QA (OOD) | MBPP+ (forgetting) |
+| :--- | :--- | :---: | ---: | ---: | ---: |
+| Base 2B | | | 64.8% | 82.2% | 43.0% |
+| F1 | SFT on templated rationales from FinQA's gold programs | 1 | **75.2%** (+10.4) | 77.1% (-5.1) | 29.3% (-13.7) |
+| F2 | SFT on verified 4B rationales | 1 | 73.4% (+8.6) | 85.6% (+3.4) | 43.2% (+0.2) |
+| F3 | GRPO, answer within 1% of gold | 3 | 67.8% (+3.0) | 83.7% (+1.4) | 44.2% (+1.3) |
+| 4B | | | 75.1% | 90.0% | 63.4% |
+
+F1 learned its template too well. On code, 36% of its answers had syntax errors and 20% ran to the token cap. F2 imitated the 4B's natural reasoning, gained almost as much and forgot nothing. GRPO gained less, but it never hurt another skill.
+
+### Did the model cheat?
+
+![Outcome of every MBPP+ test sample](kaggle_v2/reports/figures/p7_failure_mix.png)
+
+- **No sign of reward hacking.** GRPO trained on about 9 unit tests per task. It was then graded on hidden suites of about 108 inputs per task. The share of answers that pass the example in the prompt but fail the hidden tests is the same for GRPO and base (13–15%). Hard-coded answers appear in at most 0.3% of code samples.
+- **Training changes how a model fails.** D1 and C1 copied the 4B's habit of writing `assert` self-tests. Removing those asserts recovers under 0.3% of the failures they cause, so they catch wrong functions rather than hide right ones. DPO's failures are 94% truncated answers.
+- **Dev predicted test.** The dev scores rank the arms in nearly the same order as the test scores ([figure](kaggle_v2/blog/figures/b8_dev_vs_test.png)).
+
+### Train or sample?
+
+![Test-time scaling](kaggle_v2/reports/figures/p7_test_time.png)
+
+Training raises Pass@1 far more than Pass@8 (base 67.7%, C1 70.7%). The trained models mostly make answers they could already find more likely; they add few new solvable tasks. The two approaches combine: generating 8 answers and submitting one that passes the visible example gives 57.3% for the base and 64.4% for C1.
+
+### What it cost
+
+![Gain against cost](kaggle_v2/reports/figures/p7_cost.png)
+
+| Arm | GPU h for one model, including data and tuning | Test gain | Points per GPU h |
+| :--- | ---: | ---: | ---: |
+| R1 GRPO | 1.30 | +7.7 | **5.9** |
+| M1 mined GRPO | 1.63 | +6.8 | 4.2 |
+| S2 self-imitation | 2.18 | +6.0 | 2.8 |
+| D1 distillation | 3.42 | +9.2 | 2.7 |
+| C1 distillation + GRPO | 4.77 | **+10.5** | 2.2 |
+| F1 FinQA SFT | 1.49 | +10.4 | 7.0 |
+
+The 47.5 GPU hours split into about 32 for training, 3.2 for sampling training answers, 6.2 for test evaluation, 2.6 for baselines and checks, 1.5 for smoke tests and 2.0 for the cut K track. If the budget is tight, use GRPO from the base. If you want the best score, add distillation first; it costs about 3.7 times as much for +2.8 pt.
+
+### What did not work
+
+- **DPO** (one untuned run) collapsed into overlong answers: -12.9 pt.
+- **Mining** medium-difficulty prompts did not beat plain GRPO with three seeds.
+- **On-policy distillation** did not fit or train in fp16 on a T4 (gate G2).
+- **Regulation knowledge (K track)**: 14% of the 4B-written questions were wrong, above the 10% limit fixed in advance, so no score was reported.
+
+### Released model
+
+The best 2B configuration, C1 seed 42 (chosen on dev), is packaged as one rank-32 LoRA adapter with a model card: [`kaggle_v2/release/qwen3.5-2b-code-c1/`](kaggle_v2/release/qwen3.5-2b-code-c1/README.md).
+
+### Limitations
+
+- One base model family and small budgets. Single-seed arms (S2, P1, F1, F2) are exploratory.
+- MBPP+, HumanEval+ and FinQA may be in Qwen's pre-training data. We measure changes from the same base model, not absolute ability.
+- Every non-thinking score is under a 512-token cap; the 4B truncates 7.7% of its MBPP+ answers.
+- Our sandboxed scorer can differ slightly from official EvalPlus.
+- Confidence intervals treat tasks as independent, but some FinQA questions share a report.
+
+The full analysis is in the [report](kaggle_v2/REPORT.md), with every session in the [log](kaggle_v2/docs/LOG.md).
+
+---
+
+## Learn from this lab
+
+[kaggle_v2/README.md](kaggle_v2/README.md) is a beginner's guide. It explains each method in plain words and maps every stage to the code that runs it, the result it produced and the blog post that discusses it. The [blog series](kaggle_v2/blog/README.md) covers the same ground as eight short posts:
+
+1. [What v1 got wrong](kaggle_v2/blog/01_what_v1_got_wrong.md)
+2. [A verifier that is harder to fool](kaggle_v2/blog/02_a_verifier_harder_to_fool.md)
+3. [SFT done properly](kaggle_v2/blog/03_sft_done_properly.md)
+4. [Distillation](kaggle_v2/blog/04_distillation.md)
+5. [DPO and GRPO](kaggle_v2/blog/05_dpo_and_grpo.md)
+6. [Mining, with enough seeds](kaggle_v2/blog/06_mining_with_enough_seeds.md)
+7. [Fintech: skill, knowledge, retrieval](kaggle_v2/blog/07_fintech_skill_knowledge_retrieval.md)
+8. [What was worth the GPU hours](kaggle_v2/blog/08_what_was_worth_the_gpu_hours.md)
 
 ## Reproduce
 
+The result files in [`kaggle_v2/reports/`](kaggle_v2/reports/) are the study's outputs, so you can read them directly. Rebuilding them runs on CPU, but it needs the pulled Kaggle outputs in `kaggle_v2/outputs/` (about 6 GB, not in git). The scripts refuse to overwrite an existing report:
+
 ```bash
-python -m pytest kaggle/tests                       # unit tests
-python kaggle/tools/make_dashboard.py               # regenerate tables and figures (CPU)
+python kaggle_v2/tools/analyze_test.py <g14 gen> <g14 scores> <g14b gen> <g14b scores>
+python kaggle_v2/tools/phase7.py
 ```
 
-To run an experiment on Kaggle (needs the Kaggle CLI and a phone-verified account for GPU access):
+To rerun a session on Kaggle, you need the Kaggle CLI and a phone-verified account:
 
-```powershell
-kaggle/scripts/sync_all.ps1                          # upload the shared library and frozen data
-python kaggle/tools/build_nb06.py                    # generate a notebook
-kaggle/scripts/push_kernel.ps1 06-grpo-training -Accelerator NvidiaTeslaT4 -TimeoutSeconds 18000
+```bash
+bash kaggle_v2/scripts/kg.sh lib                      # upload the shared library
+python kaggle_v2/tools/build_grpo.py v2-g05-r1 "v2 G05 R1" r1:42 r1:43
+bash kaggle_v2/scripts/kg.sh push v2-g05-r1
+bash kaggle_v2/scripts/kg.sh pull v2-g05-r1           # new timestamped folder
 ```
 
-## Local prototype vs Kaggle runs
+## History: v1 and the local prototype
 
-The first version ran on a local 8 GB RTX 2060 SUPER with 4-bit quantisation (`src/llm_lab`, Phases 0-6). It validated the pipeline, but its benchmark was a saturated synthetic set and its MBPP prompt was flawed. **All headline numbers come from the Kaggle re-run**, which uses fp16, a corrected prompt, a larger frozen MBPP evaluation set, and multiple seeds. The local record is kept in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) as history.
+v2 is the second pass at this question.
 
-## Limitations
+- **Local prototype** (`src/llm_lab/`, 8 GB RTX 2060 SUPER, 4-bit). It validated the pipeline, but its MBPP prompt was flawed.
+- **v1** (`kaggle/`, 23.8 GPU hours). It reported GRPO +14.8 pt over three seeds on 100 MBPP tasks.
 
-- 100 evaluation tasks: one comparison has a 95% CI of about ±6 points, and the seed standard deviation of a GRPO model is 3.3 points. Differences smaller than that are not claimed.
-- One model family (Qwen3.5), one training source (256 MBPP tasks), one benchmark family. HumanEval covers 157 of 164 problems.
-- The 4B results are lower bounds at the 384-token cap. At 768 tokens they cover 73 tasks, and the 4B agent run completed 39 of 60 tasks.
-- A second training source to test HumanEval transfer was not run. It is the first thing to do next.
-- The hypothesis that GRPO learned to match the example assert's format was not tested.
+v1's 2B-vs-4B comparisons mixed model size with thinking mode, and its numbers are not comparable with v2: the data, verifier and prompts all differ. Its record is kept in [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md), [reports/final_results.md](reports/final_results.md) and the [v1 blog](docs/blog/README.md).
 
-## More
-
-- [Blog series](docs/blog/README.md): nine posts walking through the study.
-- [Full experiment log](docs/EXPERIMENT_LOG.md): every phase, metric and analysis.
-- [Final results table](reports/final_results.md) and [CSV](reports/final_results.csv), including peak VRAM, peak RAM, wall time and GPU hours per experiment.
-- Project rules: [AGENTS.md](AGENTS.md).
+Lab rules: [AGENTS.md](AGENTS.md). License: [MIT](LICENSE).

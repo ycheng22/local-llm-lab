@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "833bf7d4-d404-4bcb-89fb-07a84dd63b22",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.json",
+  "output": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-sessions.html",
+  "specification": {
+    "sha256": "cb3026fa7770faf83b270ab2b9361410b21cd080ddec511c9408fa80febdba1c",
+    "bytes": 3809
+  },
+  "artifact": {
+    "sha256": "5636617258a4ba962b52d284f46b747364317a67a77d6af78b66b0b3dcde5a5a",
+    "bytes": 932490
+  }
+}
