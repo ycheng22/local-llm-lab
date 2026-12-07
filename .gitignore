@@ -61,3 +61,14 @@ kaggle/datasets/llm-lab-wheels/*.whl
 kaggle/**/__pycache__/
 experiments/kaggle_outputs/
 experiments/kaggle_checkpoints/
+
+# Kaggle v2 ("lib/" is ignored above; v2 library source must be tracked)
+!kaggle_v2/lib/
+kaggle_v2/outputs/
+kaggle_v2/checkpoints/
+kaggle_v2/**/*.safetensors
+kaggle_v2/**/*.whl
+kaggle_v2/**/__pycache__/
+
+# Archify scratch (candidates, captures)
+.archify/

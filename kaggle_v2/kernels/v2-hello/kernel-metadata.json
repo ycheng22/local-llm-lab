@@ -1,0 +1,19 @@
+{
+  "id": "ycheng22/v2-hello",
+  "title": "v2 Hello",
+  "code_file": "v2_hello.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ycheng22/llm-lab-v2-utils"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache"
+  ],
+  "model_sources": []
+}

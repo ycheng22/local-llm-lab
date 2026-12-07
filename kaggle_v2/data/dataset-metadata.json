@@ -1,0 +1,8 @@
+{
+  "title": "LLM Lab v2 Data",
+  "subtitle": "Frozen, hashed and audited task sets for Local LLM Lab v2",
+  "id": "ycheng22/llm-lab-v2-data",
+  "licenses": [{"name": "other"}],
+  "keywords": [],
+  "description": "Private. Built by v2-data-audit; see MANIFEST.sha256 and audit.json. Sources keep their own licenses: MBPP+/HumanEval+ (Apache-2.0), MBPP, OpenCodeInstruct and TAT-QA (CC-BY-4.0), FinQA (MIT), eCFR (US government text)."
+}

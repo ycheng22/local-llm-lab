@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Verifier v2: the candidate never sees the expected outputs",
+    "output": "kaggle_v2/blog/diagrams/verifier.html",
+    "locale": "en",
+    "quality_profile": "showcase"
+  },
+  "stages": [
+    { "label": "Inputs" },
+    { "label": "Parent prepares" },
+    { "label": "Sandboxed child" },
+    { "label": "Parent reads" },
+    { "label": "Parent decides" }
+  ],
+  "nodes": [
+    { "id": "answer", "type": "external", "label": "Model answer", "sublabel": "raw generated text", "stage": 0, "row": 0 },
+    { "id": "task", "type": "database", "label": "Frozen task", "sublabel": "calls + expected", "stage": 0, "row": 2 },
+    { "id": "extract", "type": "backend", "label": "Extract code", "sublabel": "block defining entry", "stage": 1, "row": 0 },
+    { "id": "child", "type": "security", "label": "Child process", "sublabel": "uid nobody, rlimits", "tag": "audit hook", "stage": 2, "row": 1,
+      "explanation": "python -I -S in its own temp dir with an empty environment, no inherited file descriptors and a new process group. rlimits cap memory (1 GB), CPU, file size and open files. An audit hook denies file access outside the interpreter and temp dir, process creation, sockets and ctypes. A wall-clock timeout kills the whole process group." },
+    { "id": "results", "type": "messagebus", "label": "Result lines", "sublabel": "one JSON line per call", "stage": 3, "row": 1 },
+    { "id": "expected", "type": "security", "label": "Expected values", "sublabel": "parent memory only", "stage": 3, "row": 2 },
+    { "id": "compare", "type": "backend", "label": "Compare", "sublabel": "decode, never unpickle", "stage": 4, "row": 1 },
+    { "id": "verdict", "type": "database", "label": "Verdict", "sublabel": "status + reward 0/1", "stage": 4, "row": 2 }
+  ],
+  "flows": [
+    { "id": "f-answer", "from": "answer", "to": "extract", "label": "answer text", "variant": "emphasis" },
+    { "id": "f-code", "from": "extract", "to": "child", "label": "code via stdin", "variant": "emphasis" },
+    { "id": "f-inputs", "from": "task", "to": "child", "label": "call inputs only" },
+    { "id": "f-expected", "from": "task", "to": "expected", "label": "expected outputs", "variant": "security" },
+    { "id": "f-lines", "from": "child", "to": "results", "label": "stdout JSON", "variant": "emphasis" },
+    { "id": "f-values", "from": "results", "to": "compare", "label": "decoded values", "variant": "emphasis" },
+    { "id": "f-check", "from": "expected", "to": "compare", "label": "expected", "variant": "security" },
+    { "id": "f-verdict", "from": "compare", "to": "verdict", "label": "pass or status" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Attacks that fail (29 of 29)", "items": [
+      "Printing a success marker or forging result lines: the child does not know the expected values",
+      "Early sys.exit, infinite loops, memory bombs: no result line, timeout or rlimit",
+      "Reading the test data file: denied by the audit hook; expected values are never on disk for the child" ] },
+    { "dot": "emerald", "title": "One status per sample", "items": [
+      "pass, wrong output, runtime error, timeout",
+      "syntax error, wrong function name, own top-level self-test failed at load",
+      "Per-task timeout: 4x the reference time + 2 s, between 6 and 20 s" ] },
+    { "dot": "orange", "title": "Where it runs", "items": [
+      "Kaggle CPU notebooks with internet off, never the Windows host",
+      "The audit hook is defence in depth, not a hard boundary: native-code exploits are out of scope" ] }
+  ]
+}

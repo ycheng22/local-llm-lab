@@ -1,0 +1,42 @@
+{
+ "max_len": 1024,
+ "full_coverage": {
+  "reference": 2434,
+  "self": 1877,
+  "teacher": 2009
+ },
+ "shared_prompts": 1754,
+ "shared_too_long": 6,
+ "p1_pairs": 1263,
+ "m1_tasks": 1290,
+ "f2_rows": 1565,
+ "f2_too_long": 56,
+ "base_pass_count_histogram": {
+  "0": 554,
+  "1": 205,
+  "2": 151,
+  "3": 151,
+  "4": 147,
+  "5": 172,
+  "6": 208,
+  "7": 256,
+  "8": 590
+ },
+ "sha256": {
+  "s1.jsonl": "91c86e74d919ef10bed872c3becc51c98d5d9b91dc4e1070fa9f114c4b127de0",
+  "s2.jsonl": "f0052576274f2cd5e2d18f1fcfece209386b643b99ba50b133fbc2fa481f1c79",
+  "d1.jsonl": "d35f516879cc00b2af47cbd5d33d948245c507eea3d050c2ad04d4cb92d074e1",
+  "p1.jsonl": "83ac77b66685d4fcff1a95bac6b5551ea535e9ebc7ab66718f5adb3e6279ca70",
+  "m1_tasks.jsonl": "fd237ae530adca069ece4de3c6076534f05bdee6b6ab5e07cb06329b166705f2",
+  "f2.jsonl": "c17ce317dea06d9ad04d820930c6d75443caa67f84b30d0311b6adc11b042b91"
+ },
+ "mean_completion_tokens": {
+  "s1": 172.3249714937286,
+  "s2": 185.27651083238314,
+  "d1": 227.22519954389966
+ },
+ "source_mix_shared": {
+  "mbpp": 218,
+  "oci": 1536
+ }
+}

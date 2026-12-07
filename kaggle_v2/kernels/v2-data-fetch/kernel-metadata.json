@@ -1,0 +1,15 @@
+{
+  "id": "ycheng22/v2-data-fetch",
+  "title": "v2 Data Fetch",
+  "code_file": "v2_data_fetch.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

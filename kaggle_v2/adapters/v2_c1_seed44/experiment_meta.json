@@ -1,0 +1,62 @@
+{
+ "optimizer_updates": 150,
+ "nonfinite_grad_logs": 0,
+ "logged_grad_norms": 150,
+ "lora_B_nonzero": 96,
+ "experiment_id": "v2_c1_seed44",
+ "method": "grpo",
+ "parent_checkpoint": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc + v2_d1_lr2e-4_seed44",
+ "seed": 44,
+ "steps": 150,
+ "stopped_by_guard": false,
+ "projected_hours": 2.4402943657504186,
+ "train_hours": 2.443096684416135,
+ "wall_hours": 2.449621576335695,
+ "seconds_per_step": 58.63432042598724,
+ "nonfinite_loss_logs": 0,
+ "nonfinite_params": 0,
+ "peak_vram_gb": 6.750521659851074,
+ "peak_ram_gb": 2.5355186462402344,
+ "config": {
+  "experiment_id": "v2_c1_seed44",
+  "output_dir": "/kaggle/working/v2_c1_seed44",
+  "model_dir": "/tmp/models/2B",
+  "parent_checkpoint": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc + v2_d1_lr2e-4_seed44",
+  "init_adapter": "/kaggle/input/notebooks/ycheng22/v2-g08-seeds/v2_d1_lr2e-4_seed44/checkpoint-final",
+  "domain": "code",
+  "method": "grpo",
+  "train_file": "/kaggle/input/datasets/zhufeng2016/llm-lab-v2-data/code_train.jsonl",
+  "train_sha256": "db1f767e3cd7b2943bb08a0f072af81238b8ac4ae178b90dc035687c9ae064fb",
+  "seed": 44,
+  "max_hours": 3.1,
+  "guard_step": 15,
+  "hp": {
+   "lr": 2e-05,
+   "batch": 2,
+   "accum": 8,
+   "max_completion_length": 512,
+   "temperature": 1.0,
+   "top_p": 1.0,
+   "logging_steps": 1,
+   "save_steps": 50,
+   "num_generations": 8,
+   "max_steps": 150
+  }
+ },
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "bias": "none",
+  "task_type": "CAUSAL_LM",
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ }
+}

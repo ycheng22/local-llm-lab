@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.json",
+    "sha256": "9898474d99c1de2f214a347c0d5ca8c1d2bb0247379f510bf78c2a08be44986e",
+    "bytes": 4523
+  },
+  "artifact": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.html"
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "workflow/explicit-pin-conflict",
+      "severity": "error",
+      "message": "Workflow edge \"e6\" has explicit geometry that violates explicit route-route crossing.",
+      "subject": {
+        "diagramType": "workflow",
+        "edge": "e6",
+        "from": "imitate",
+        "to": "combine"
+      },
+      "evidence": {
+        "invariant": "explicit route-route crossing",
+        "conflictingPins": [
+          {
+            "edge": "e6",
+            "field": "route",
+            "path": "/edges/3/route",
+            "value": "up-channel"
+          },
+          {
+            "edge": "e6",
+            "field": "fromSide",
+            "path": "/edges/3/fromSide",
+            "value": "top"
+          },
+          {
+            "edge": "e6",
+            "field": "toSide",
+            "path": "/edges/3/toSide",
+            "value": "top"
+          }
+        ],
+        "point": [
+          532,
+          201
+        ],
+        "segmentIndex": 3,
+        "otherSegmentIndex": 0,
+        "routeSegments": [
+          {
+            "edge": "e15",
+            "from": [
+              475.8,
+              201
+            ],
+            "to": [
+              689.6,
+              201
+            ]
+          },
+          {
+            "edge": "e6",
+            "from": [
+              532,
+              217
+            ],
+            "to": [
+              532,
+              189
+            ]
+          }
+        ],
+        "sourceRouteSegments": [
+          {
+            "edge": "e15",
+            "from": [
+              475.8,
+              201
+            ],
+            "to": [
+              689.6,
+              201
+            ]
+          },
+          {
+            "edge": "e6",
+            "from": [
+              532,
+              217
+            ],
+            "to": [
+              532,
+              189
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.finalize.json",
+    "summaryReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.finalize-summary.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.1",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T02:51:55.864Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.1 → 3.3.3. A previous check at 2026-12-01T02:51:55.864Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2874,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

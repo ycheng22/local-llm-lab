@@ -1,0 +1,21 @@
+{
+  "id": "zhufeng2016/v2-g11-score",
+  "title": "v2 G11 Score",
+  "code_file": "v2_g11_score.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "zhufeng2016/llm-lab-v2-utils",
+    "zhufeng2016/llm-lab-v2-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache",
+    "zhufeng2016/v2-g11-f3"
+  ],
+  "model_sources": []
+}

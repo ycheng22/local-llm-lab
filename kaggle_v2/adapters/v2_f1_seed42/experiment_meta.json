@@ -1,0 +1,63 @@
+{
+ "experiment_id": "v2_f1_seed42",
+ "method": "sft",
+ "parent_checkpoint": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+ "seed": 42,
+ "steps": 392,
+ "optimizer_updates": 392,
+ "nonfinite_grad_logs": 0,
+ "logged_grad_norms": 78,
+ "nonfinite_loss_logs": 0,
+ "lora_B_nonzero": 96,
+ "nonfinite_params": 0,
+ "stopped_by_guard": false,
+ "projected_hours": 2.3901996749242147,
+ "n_rows": 1564,
+ "dropped_too_long": [
+  "finqa_TFX/2018/page_74.pdf-3"
+ ],
+ "completion_tokens": 247500,
+ "loss_first": 0.8509777069091797,
+ "loss_last": 0.02249583601951599,
+ "train_hours": 2.384218788411882,
+ "wall_hours": 2.3910205967558755,
+ "seconds_per_step": 21.89588683235402,
+ "peak_vram_gb": 9.510876655578613,
+ "peak_ram_gb": 2.462970733642578,
+ "config": {
+  "experiment_id": "v2_f1_seed42",
+  "output_dir": "/kaggle/working/v2_f1_seed42",
+  "model_dir": "/tmp/models/2B",
+  "parent_checkpoint": "Qwen/Qwen3.5-2B@15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "init_adapter": null,
+  "train_file": "/kaggle/input/datasets/zhufeng2016/llm-lab-v2-train-sets/f1.jsonl",
+  "train_sha256": "7162de41678b567bbdf29719bd74b5d29c24c1c14ac094f6793e3a315c887047",
+  "seed": 42,
+  "max_hours": 3.7,
+  "guard_step": 20,
+  "hp": {
+   "lr": 0.0002,
+   "batch": 1,
+   "accum": 8,
+   "epochs": 2,
+   "max_len": 2048,
+   "warmup_ratio": 0.05
+  }
+ },
+ "lora": {
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "bias": "none",
+  "task_type": "CAUSAL_LM",
+  "target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj",
+   "gate_proj",
+   "up_proj",
+   "down_proj"
+  ]
+ }
+}

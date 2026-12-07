@@ -1,0 +1,1438 @@
+{
+ "raw_manifest": {
+  "fetched": "2026-12-01T14:21:27Z",
+  "cfr_date": "2026-11-02",
+  "files": {
+   "MbppPlus.jsonl.gz": {
+    "url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+    "bytes": 336032,
+    "sha256": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+   },
+   "HumanEvalPlus.jsonl.gz": {
+    "url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "bytes": 925932,
+    "sha256": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101"
+   },
+   "mbpp_train.parquet": {
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/train-00000-of-00001.parquet",
+    "bytes": 87223,
+    "sha256": "09d125ca31edacb7800be8c67c45abff618faf0214ff551291817d06bdb914ae"
+   },
+   "mbpp_test.parquet": {
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/test-00000-of-00001.parquet",
+    "bytes": 115824,
+    "sha256": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77"
+   },
+   "mbpp_validation.parquet": {
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/validation-00000-of-00001.parquet",
+    "bytes": 25144,
+    "sha256": "3f0ec060987432d99fe8fb409d31e6c67445b208a01741c5583517c80a10fe80"
+   },
+   "mbpp_prompt.parquet": {
+    "url": "https://huggingface.co/datasets/google-research-datasets/mbpp/resolve/4bb6404fdc6cacfda99d4ac4205087b89d32030c/full/prompt-00000-of-00001.parquet",
+    "bytes": 7878,
+    "sha256": "a053e4bb85ceb77430ae80592addb4ca4dc6ba087592f9e04537800ee88b7431"
+   },
+   "oci_00000.parquet": {
+    "url": "https://huggingface.co/datasets/nvidia/OpenCodeInstruct/resolve/8f3ba5bafe4d6e8db46082cf7ae6741bc370604d/data/train-00000-of-00050.parquet",
+    "bytes": 133476478,
+    "sha256": "342757e0c6b706c8f68cf0a867ead5c417d0273726453dbcfc934f5c3c6ca891"
+   },
+   "finqa_train.json": {
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/train.json",
+    "bytes": 78216616,
+    "sha256": "49f237eb9779b569473b26b08048867d04635a7cc39ad6a7a5664c55bb428db6"
+   },
+   "finqa_dev.json": {
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/dev.json",
+    "bytes": 10954658,
+    "sha256": "a847fb7e0d61a3125a1e2909852df6b89f1ee64d2c5ff1bf689e332214deee51"
+   },
+   "finqa_test.json": {
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/dataset/test.json",
+    "bytes": 14395143,
+    "sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+   },
+   "tatqa_train.json": {
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_train.json",
+    "bytes": 12845647,
+    "sha256": "2df6e722cdbaaa37efcbfb280f5c9a15be29a6ec18f618ef936fe63cc6d07c69"
+   },
+   "tatqa_dev.json": {
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_dev.json",
+    "bytes": 1637431,
+    "sha256": "8da095a819af6db3c14877c6df2d4d29960e41d1a63dd1fa853507bd2a616af5"
+   },
+   "tatqa_test_gold.json": {
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/dataset_raw/tatqa_dataset_test_gold.json",
+    "bytes": 2167546,
+    "sha256": "c4d08418359c1d76468dec420ee748a37f48c06b63cb8ec2766f19d5d314b597"
+   },
+   "FINQA_LICENSE": {
+    "url": "https://raw.githubusercontent.com/czyssrs/FinQA/0f16e2867befa6840783e58be38c9efb9229d742/LICENSE",
+    "bytes": 1067,
+    "sha256": "92c0e67bd762c15c07ba60de09558338315a8ebf99aac4f51f487179809ac087"
+   },
+   "TATQA_README.md": {
+    "url": "https://raw.githubusercontent.com/NExTplusplus/TAT-QA/870accc41953dcde885aabeb963d94aabdc0fbc3/README.md",
+    "bytes": 4689,
+    "sha256": "85c398173d771a2531abea5b81f3696914296642da2af78c2c34545715c14d5f"
+   },
+   "evalplus_special_oracle.py": {
+    "url": "https://raw.githubusercontent.com/evalplus/evalplus/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/_special_oracle.py",
+    "bytes": 1900,
+    "sha256": "92b126b907ee493121b55de06f6a34058b6e18adc8cf1c48737eedcd83f24cdd"
+   },
+   "evalplus_mbpp_data.py": {
+    "url": "https://raw.githubusercontent.com/evalplus/evalplus/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/data/mbpp.py",
+    "bytes": 5504,
+    "sha256": "186e09b7b14dcf12ed259dfca1d6644a1c266c1bbac41c917fd3c0449a734b24"
+   },
+   "cfr_12_1002.xml": {
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-02/title-12.xml?part=1002",
+    "bytes": 504474,
+    "sha256": "e05a7a592ffaf9b5519222a2aeba5f3ea34908db52edba8d8ce8adf7485e8891"
+   },
+   "cfr_12_1022.xml": {
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-02/title-12.xml?part=1022",
+    "bytes": 272782,
+    "sha256": "e73ec73afade4693b3bdc274bd5098016746544326adc1a363eff5add880acd1"
+   },
+   "cfr_12_1026.xml": {
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-02/title-12.xml?part=1026",
+    "bytes": 3946980,
+    "sha256": "d4b9040e205b27a1dd300fe0cf26c97eb173bee53cdaec758573a65450e500f0"
+   }
+  }
+ },
+ "evalplus_problems": [],
+ "evalplus_dropped_inputs": {
+  "mbppplus_255": [
+   {
+    "i": 85,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 88,
+    "why": "MemoryError",
+    "base": false
+   },
+   {
+    "i": 89,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 93,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 99,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 103,
+    "why": "Unencodable",
+    "base": false
+   }
+  ],
+  "mbppplus_271": [
+   {
+    "i": 40,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 77,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 79,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 83,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 88,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_389": [
+   {
+    "i": 18,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 21,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 23,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_392": [
+   {
+    "i": 8,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 23,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 27,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 31,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 34,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 35,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 39,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 44,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 60,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 61,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 63,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 71,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 72,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 81,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 108,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_583": [
+   {
+    "i": 19,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 20,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_599": [
+   {
+    "i": 4,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 9,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 12,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 16,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 18,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 19,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 21,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 22,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 23,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 24,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 26,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 35,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 37,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 42,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 53,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 73,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_603": [
+   {
+    "i": 5,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 7,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 9,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 13,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 16,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 19,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 23,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 29,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 30,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 31,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 57,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 62,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 63,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 64,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 74,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 85,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 98,
+    "why": "slow reference call",
+    "base": false
+   }
+  ],
+  "mbppplus_630": [
+   {
+    "i": 20,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 22,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 61,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 76,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 78,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 83,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 86,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 88,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 103,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 107,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 117,
+    "why": "output over 200 kB",
+    "base": false
+   }
+  ],
+  "humanevalplus_15": [
+   {
+    "i": 12,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 13,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 15,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 17,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 40,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 48,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 53,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 80,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 101,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 102,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 103,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 104,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 105,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 106,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 107,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 108,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 109,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 110,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 111,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 112,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 113,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 114,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 115,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 116,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 117,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 118,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 119,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 120,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 121,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 122,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 123,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 124,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 125,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 126,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 127,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 128,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 129,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 130,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 131,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 132,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 133,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 134,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 135,
+    "why": "no output within limits",
+    "base": false
+   },
+   {
+    "i": 136,
+    "why": "no output within limits",
+    "base": false
+   }
+  ],
+  "humanevalplus_32": [
+   {
+    "i": 219,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 277,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 285,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 499,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 716,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 750,
+    "why": "reference fails its own oracle",
+    "base": false
+   },
+   {
+    "i": 794,
+    "why": "reference fails its own oracle",
+    "base": false
+   }
+  ],
+  "humanevalplus_83": [
+   {
+    "i": 39,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 47,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 51,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 58,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 69,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 94,
+    "why": "output over 200 kB",
+    "base": false
+   },
+   {
+    "i": 97,
+    "why": "output over 200 kB",
+    "base": false
+   }
+  ],
+  "humanevalplus_100": [
+   {
+    "i": 114,
+    "why": "Unencodable",
+    "base": false
+   }
+  ],
+  "humanevalplus_130": [
+   {
+    "i": 108,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 111,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 112,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 113,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 114,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 115,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 116,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 122,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 123,
+    "why": "Unencodable",
+    "base": false
+   },
+   {
+    "i": 124,
+    "why": "Unencodable",
+    "base": false
+   }
+  ],
+  "humanevalplus_139": [
+   {
+    "i": 104,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 107,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 109,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 110,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 111,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 112,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 113,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 115,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 116,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 117,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 119,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 122,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 123,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 125,
+    "why": "slow reference call",
+    "base": false
+   },
+   {
+    "i": 129,
+    "why": "slow reference call",
+    "base": false
+   }
+  ]
+ },
+ "ref_seconds_mbpp+": {
+  "sum": 82.4,
+  "p50": 0.084,
+  "max": 9.569
+ },
+ "ref_seconds_humaneval+": {
+  "sum": 39.5,
+  "p50": 0.154,
+  "max": 5.511
+ },
+ "passes_constant_wrong_answer": [],
+ "mbpp_pool": 581,
+ "leakage_removed": {
+  "mbpp: 13-gram": 10,
+  "mbpp: function name": 32,
+  "mbpp: exact": 2,
+  "oci: function name": 43
+ },
+ "function_name_collisions_removed": [
+  [
+   "mbpp_657",
+   "first_Digit",
+   "Write a python function to find the first digit in factorial of a given number."
+  ],
+  [
+   "mbpp_658",
+   "max_occurrences",
+   "Write a function to find the item with maximum occurrences in a given list."
+  ],
+  [
+   "mbpp_673",
+   "convert",
+   "Write a python function to convert a list of multiple integers into a single integer."
+  ],
+  [
+   "mbpp_695",
+   "check_greater",
+   "Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple."
+  ],
+  [
+   "mbpp_705",
+   "sort_sublists",
+   "Write a function to sort a list of lists by length and value."
+  ],
+  [
+   "mbpp_707",
+   "count_Set_Bits",
+   "Write a python function to count the total set bits from 1 to n."
+  ],
+  [
+   "mbpp_831",
+   "count_Pairs",
+   "Write a python function to count equal element pairs from the given array."
+  ],
+  [
+   "mbpp_836",
+   "max_sub_array_sum",
+   "Write a function to find length of the subarray having maximum sum."
+  ],
+  [
+   "mbpp_837",
+   "cube_Sum",
+   "Write a python function to find the cube sum of first n odd natural numbers."
+  ],
+  [
+   "mbpp_858",
+   "count_list",
+   "Write a function to count number of lists in a given list of lists and square the count."
+  ],
+  [
+   "mbpp_888",
+   "substract_elements",
+   "Write a function to substract the elements of the given nested tuples."
+  ],
+  [
+   "mbpp_893",
+   "Extract",
+   "Write a python function to get the last element of each sublist."
+  ],
+  [
+   "mbpp_899",
+   "check",
+   "Write a python function to check whether an array can be sorted or not by picking only the corner elements."
+  ],
+  [
+   "mbpp_922",
+   "max_product",
+   "Write a function to find a pair with the highest product from a given array of integers."
+  ],
+  [
+   "mbpp_931",
+   "sum_series",
+   "Write a function to calculate the sum of series 1\u00b3+2\u00b3+3\u00b3+\u2026.+n\u00b3."
+  ],
+  [
+   "mbpp_940",
+   "heap_sort",
+   "Write a function to sort the given array by using heap sort."
+  ],
+  [
+   "mbpp_942",
+   "check_element",
+   "Write a function to check if any list element is present in the given list."
+  ],
+  [
+   "mbpp_947",
+   "len_log",
+   "Write a python function to find the length of the shortest word."
+  ],
+  [
+   "mbpp_967",
+   "check",
+   "Write a python function to accept the strings which contains all vowels."
+  ],
+  [
+   "mbpp_973",
+   "left_rotate",
+   "Write a python function to left rotate the string."
+  ],
+  [
+   "mbpp_199",
+   "highest_Power_of_2",
+   "Write a python function to find highest power of 2 less than or equal to given number."
+  ],
+  [
+   "mbpp_204",
+   "count",
+   "Write a python function to count the occurrence of a given character in a string."
+  ],
+  [
+   "mbpp_208",
+   "is_decimal",
+   "Write a function to check the given decimal with a precision of 2 by using regex."
+  ],
+  [
+   "mbpp_231",
+   "max_sum",
+   "Write a function to find the maximum sum in the given right triangle of numbers."
+  ],
+  [
+   "mbpp_303",
+   "solve",
+   "Write a python function to check whether the count of inversion of two types are same or not."
+  ],
+  [
+   "mbpp_349",
+   "check",
+   "Write a python function to check whether the given string is a binary string or not."
+  ],
+  [
+   "mbpp_357",
+   "find_max",
+   "Write a function to find the maximum element of all the given tuple records."
+  ],
+  [
+   "mbpp_362",
+   "max_occurrences",
+   "Write a python function to find the item with maximum occurrences in a given list."
+  ],
+  [
+   "mbpp_411",
+   "snake_to_camel",
+   "Write a function to convert the given snake case string to camel case string by using regex."
+  ],
+  [
+   "mbpp_495",
+   "remove_lowercase",
+   "Write a function to remove lowercase substrings from a given string by using regex."
+  ],
+  [
+   "mbpp_502",
+   "find",
+   "Write a python function to find remainder of two numbers."
+  ],
+  [
+   "mbpp_527",
+   "get_pairs_count",
+   "Write a function to find all pairs in an integer array whose sum is equal to a given number."
+  ],
+  [
+   "oci_2ca686d88a2b1d1bb70c1b431f02ae9c",
+   "is_palindrome",
+   "You are tasked with implementing a function `is_palindrome(s)` that determines whether a given string `s` is a palindrome. A palindrome is defined as "
+  ],
+  [
+   "oci_0fbf93b4ce6ca7f6861b12b461a760d4",
+   "flatten_list",
+   "You are given a list of lists, `nested_list`, where each sublist contains integers. Your task is to write a function `flatten_list(nested_list)` that "
+  ],
+  [
+   "oci_1ca4aacb7d41846c1d7b62874e637656",
+   "is_prime",
+   "You are given a task to implement a function `is_prime(n)` that determines whether a given integer `n` is a prime number. A prime number is a natural "
+  ],
+  [
+   "oci_7de8604b2440d76e115e5b8fa2c51f3e",
+   "reverse_words",
+   "You are given a string `s` consisting of words separated by one or more spaces. Your task is to implement a function `reverse_words` that reverses the"
+  ],
+  [
+   "oci_550e3739bd2b23a2001e595642c03b1e",
+   "remove_duplicates",
+   "You are given a list of integers `numbers`. Your task is to implement a function `remove_duplicates` that returns a new list containing only the uniqu"
+  ],
+  [
+   "oci_f1ae7e8e4ec633838057e6b38ac1e4eb",
+   "add",
+   "You are given a function `add(a, b)` that takes two integers as input and returns their sum. Your task is to write a unit test suite to verify the cor"
+  ],
+  [
+   "oci_43e1cf49a90621105c8317a01ff7b12f",
+   "find_max",
+   "You are given a list of integers. Your task is to implement a function `find_max` that determines the maximum value in the list. The function should i"
+  ],
+  [
+   "oci_0bc0c7972e35b130a6ab58d9bab91aa0",
+   "is_perfect_square",
+   "You are given a positive integer `n`. Your task is to determine whether `n` is a perfect square. A perfect square is an integer that is the square of "
+  ],
+  [
+   "oci_363515127763e813ea4ff19817711cac",
+   "intersection",
+   "You are given two lists of integers. Your task is to write a function that computes the intersection of these two lists, returning a list of integers "
+  ],
+  [
+   "oci_75648d4b61ef0960238a1a5aaf684a61",
+   "remove_vowels",
+   "You are given a string `s` consisting of multiple sentences. Your task is to implement a function `remove_vowels` that removes all vowels (both upperc"
+  ],
+  [
+   "oci_2dc6a4d50fa12243ca2fd68a8eb2133c",
+   "largest_prime_factor",
+   "You are given a positive integer `n`. Your task is to write a function `largest_prime_factor(n)` that returns the largest prime factor of `n`. A prime"
+  ],
+  [
+   "oci_7f99de46fb3aa75358d8e6affcdfdf7b",
+   "f",
+   "You are given a positive integer `x`. Your task is to write a function that calculates and returns the number of factors of `x`. A factor of `x` is an"
+  ],
+  [
+   "oci_5eea4a3ef291306a8e95b26430b23371",
+   "fizz_buzz",
+   "You are tasked with implementing a function `fizz_buzz` that processes a given integer `n` and returns a list of strings from `1` to `n`. For each int"
+  ],
+  [
+   "oci_74dfa4dc5cb3019217e27f0ab716e2af",
+   "max_product",
+   "You are given a list of integers. Your task is to implement a function `max_product` that computes the maximum product of any three distinct numbers f"
+  ],
+  [
+   "oci_fd65d0584300a673919c35e82e6792aa",
+   "filter_data",
+   "You are given a dataset represented as a list of dictionaries, where each dictionary contains information about an individual. Your task is to impleme"
+  ],
+  [
+   "oci_c6f9e9cd439b17652a31d540bb499e2d",
+   "sort_numbers",
+   "You are given a list of integers. Your task is to implement a function `sort_numbers` that sorts the list in ascending order using the quicksort algor"
+  ],
+  [
+   "oci_f48e5529fde2d32cf61fa09c27a3f108",
+   "encrypt",
+   "You are tasked with implementing a function `encrypt` that performs a Caesar Cipher encryption on a given string `plaintext` using an integer `key`. T"
+  ],
+  [
+   "oci_51fafd9303736ed93c2a048b853d4d4a",
+   "factorize",
+   "You are given an integer `n`. Your task is to write a function `factorize(n)` that returns a list of its prime factors in ascending order. The list sh"
+  ],
+  [
+   "oci_334c84014213d0fd8a6a223105abfff9",
+   "find_substring",
+   "You are given two strings, `pattern` and `text`. Your task is to implement a function `find_substring(pattern, text)` that finds the first occurrence "
+  ],
+  [
+   "oci_23cfd1d78033a32ffe4091595a7d0ddd",
+   "extract_values",
+   "You are given a Python dictionary representing a JSON object. Your task is to implement a function `extract_values` that recursively extracts all valu"
+  ],
+  [
+   "oci_52f49e1f6b138dd0dec9b34301709eeb",
+   "find_first_occurrence",
+   "You are given a sorted list of integers `nums` and an integer `target`. Your task is to implement a function `find_first_occurrence` that returns the "
+  ],
+  [
+   "oci_7c01541766fd61fd6d6e1e763d88dd2f",
+   "sum_of_digits",
+   "You are tasked with implementing a function `sum_of_digits()` that computes the sum of the digits of a given integer. The function should correctly ha"
+  ],
+  [
+   "oci_a93ac5beb8cc0ff1655faea8aa617420",
+   "power",
+   "You are tasked with implementing a recursive function `power(base, exponent)` that computes the power of a given number. The function should handle bo"
+  ],
+  [
+   "oci_c136ea62b8752dacc791598368a64f19",
+   "sum_list",
+   "You are given a list that may contain integers and other nested lists. Your task is to write a function `sum_list` that computes the sum of all intege"
+  ],
+  [
+   "oci_8c278c00be8cbc9d88aea45d959d7196",
+   "remove_elements",
+   "You are given a singly linked list where each node contains an integer value. Implement a function `remove_elements(head, val)` that removes all occur"
+  ],
+  [
+   "oci_24f437b475670dae31533721907d009c",
+   "sum",
+   "You are given a task to implement a function that takes two integers as input and returns their sum. Your implementation should be in Python and shoul"
+  ],
+  [
+   "oci_65dc1f1d04cd7187a4f84e6b92149755",
+   "median",
+   "You are given a list of integers. Your task is to implement a function `median(lst)` that computes and returns the median of the list. If the list is "
+  ],
+  [
+   "oci_5b538bd0657b59a6aaaebd268060e01d",
+   "sort_array",
+   "You are given an array of integers. Your task is to implement a function named `sort_array` that sorts the array in ascending order using the quicksor"
+  ],
+  [
+   "oci_2658962e23c64c8beae1e927549e58f4",
+   "max_sum",
+   "You are given a list of integers. Your task is to write a function `max_sum(numbers)` that computes the sum of the two largest positive integers in th"
+  ],
+  [
+   "oci_c25fdab271311f20f91cbf163191b787",
+   "multiply_elements",
+   "You are given a list of integers `lst` and an integer `multiplier`. Your task is to create a function `multiply_elements` that returns a new list wher"
+  ],
+  [
+   "oci_1b26d1adc395ac28feec616f28829dfd",
+   "catalan_number",
+   "You are tasked with implementing a function to compute the nth Catalan number using a recursive approach. The Catalan numbers are a sequence of natura"
+  ],
+  [
+   "oci_7525d7d01934db6ea1f0b534886ce297",
+   "multiply",
+   "You are tasked with implementing a function `multiply` that takes two integers as input and returns their product. Additionally, you must write a unit"
+  ],
+  [
+   "oci_01e0ac2ef1a9fa6b92102011830d4a24",
+   "sum_digits",
+   "You are given a string `s` consisting of decimal digits and possibly other characters. Implement a function `sum_digits` that calculates and returns t"
+  ],
+  [
+   "oci_c4f643f6438c8903a5bcf6094779cc4b",
+   "maximum",
+   "You are given two integers, `a` and `b`. Your task is to write a function `maximum(a, b)` that returns the larger of the two integers. Ensure your fun"
+  ],
+  [
+   "oci_37e280e13765daa4f1cc3c7aa4b02093",
+   "even_odd_count",
+   "You are given a list of integers. Your task is to write a Python function named `even_odd_count` that takes this list as input and returns a dictionar"
+  ],
+  [
+   "oci_cf6f9330122cbef5df363939dd1b4714",
+   "sum_squares",
+   "You are tasked with implementing a function `sum_squares(n)` that computes the sum of the squares of the first `n` natural numbers. To enhance efficie"
+  ],
+  [
+   "oci_1dd72084bebb9ea4de8f3e49b2d33795",
+   "is_sorted",
+   "You are given a list of integers `numbers`. Your task is to determine if the list is sorted in non-decreasing order. Implement a function `is_sorted(n"
+  ],
+  [
+   "oci_0c90ce8406cf3369d43df3042fab135c",
+   "left_rotate",
+   "You are given a list of integers and a number of positions. Implement a function `left_rotate` that performs a left rotation on the list by the specif"
+  ],
+  [
+   "oci_ed9505357d8cf108602f07aaf9875388",
+   "filter_integers",
+   "You are given a list containing elements of various data types. Your task is to implement a function named `filter_integers` that processes this list "
+  ],
+  [
+   "oci_3818e63b510075e2f580e684569edffe",
+   "cube_nums",
+   "You are given a list of numbers. Your task is to implement a function `cube_nums` that computes the cube of each number in the list and returns a new "
+  ],
+  [
+   "oci_f05322ec6bc101114b46ef2be1d2fa2d",
+   "max_element",
+   "You are given a list of integers. Your task is to write a function `max_element` that efficiently finds and returns the maximum integer in the list. T"
+  ],
+  [
+   "oci_8ddab4c61654e9cc5f4eb2f682c59567",
+   "heap_sort",
+   "You are given a list of integers. Your task is to implement a function named `heap_sort` that sorts the list in ascending order using the `heapq` modu"
+  ],
+  [
+   "oci_2063bc5379512e868cd4237820754d55",
+   "difference",
+   "You are given two lists of integers, `list_a` and `list_b`. Your task is to implement a function `difference` that returns a new list containing only "
+  ]
+ ],
+ "rejected": {
+  "mbpp: setup code": 2,
+  "oci: upstream score < 1": 51769,
+  "oci: function not named in prompt": 7797,
+  "oci: files, randomness or third-party": 1842,
+  "oci: unsupported test form": 5576,
+  "oci: long prompt": 245,
+  "oci: duplicate function name": 7505,
+  "oci: tests call different functions": 95,
+  "oci: reference wrong_output": 11,
+  "oci: reference runtime": 4,
+  "mbpp: overlaps dev": 11,
+  "oci: overlaps dev": 530
+ },
+ "counts": {
+  "code_test_mbppplus": 378,
+  "code_test_humanevalplus": 164,
+  "code_dev": 200,
+  "code_train": 2434,
+  "fin_train": 2101,
+  "fin_dev": 452,
+  "fin_test_finqa": 400,
+  "fin_test_tatqa": 200,
+  "reg_sections": 124,
+  "reg_passages": 723
+ },
+ "normaliser": {
+  "gold_vs_itself": [
+   3615,
+   3615
+  ],
+  "printed_answer": [
+   3534,
+   3534
+  ],
+  "perturbed_accepted": {
+   "x1.05": [
+    14,
+    3516
+   ],
+   "sign": [
+    0,
+    3516
+   ],
+   "x10": [
+    0,
+    3516
+   ]
+  }
+ },
+ "fin_rejected": {
+  "train: report in test": 2883,
+  "train: report in dev": 1016,
+  "train: printed answer and program disagree": 175,
+  "train: no printed answer": 20,
+  "train: longer than 9000 characters": 36,
+  "dev: report in test": 387,
+  "dev: printed answer and program disagree": 32,
+  "dev: no printed answer": 8,
+  "dev: longer than 9000 characters": 4,
+  "test: no printed answer": 14,
+  "test: printed answer and program disagree": 87,
+  "test: longer than 9000 characters": 2,
+  "test: printed answer not numeric": 2,
+  "train: question 13-gram in a test set": 20
+ },
+ "fin_report_overlap_after": {
+  "train_test": 0,
+  "train_dev": 0,
+  "dev_test": 0
+ },
+ "wall_minutes": 7.8,
+ "env": {
+  "versions": {
+   "accelerate": "1.15.0",
+   "bitsandbytes": "0.50.2",
+   "datasets": "5.0.1",
+   "peft": "0.20.0",
+   "psutil": "7.2.2",
+   "pydantic": "2.13.5",
+   "pydantic-core": "2.46.5",
+   "pyyaml": "6.0.3",
+   "tqdm": "4.70.0",
+   "transformers": "5.16.1",
+   "trl": "1.12.0",
+   "python": "3.13.18",
+   "torch": "2.11.0+cpu",
+   "numpy": "2.1.3"
+  },
+  "timings": {
+   "internet_probe": 4.0,
+   "wheels": 23.8,
+   "version_check": 0.0,
+   "verifier_checks": 4.6,
+   "total": 32.4
+  },
+  "checks": {
+   "n_good": 12,
+   "n_bad": 29,
+   "failures": [],
+   "seconds": 4.47,
+   "verifier": {
+    "timeout": 6.0,
+    "max_memory_mb": 1024,
+    "workers": 4,
+    "uid_drop": true
+   }
+  }
+ }
+}

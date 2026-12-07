@@ -1,0 +1,21 @@
+{
+  "id": "ycheng22/v2-g01-baselines",
+  "title": "v2 G01 Baselines",
+  "code_file": "v2_g01_baselines.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ycheng22/llm-lab-v2-utils",
+    "ycheng22/llm-lab-v2-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache",
+    "ycheng22/v2-vllm-wheels"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "d:\\Github_Clones\\local-llm-lab\\.archify\\dataflow-verifier-20261206-153227\\candidate.json",
+    "sha256": "1f1a453c8e8259141505f81121b74cb347183e359a30b7e9fe7bc27a92dc1db7",
+    "bytes": 3612
+  },
+  "artifact": {
+    "path": "d:\\Github_Clones\\local-llm-lab\\kaggle_v2\\blog\\diagrams\\verifier.html",
+    "sha256": "5d8c4f5605b492678f87cdd1e29591a17c887e40cb2522a6d662f4f6d3fd87cf",
+    "bytes": 931551
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\blog\\diagrams\\verifier.finalize.json",
+    "summaryReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\blog\\diagrams\\verifier.finalize-summary.json",
+    "browserCheckReceipt": "d:\\Github_Clones\\local-llm-lab\\kaggle_v2\\blog\\diagrams\\verifier.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3395,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

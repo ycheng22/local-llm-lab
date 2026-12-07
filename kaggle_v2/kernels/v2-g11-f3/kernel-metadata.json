@@ -1,0 +1,23 @@
+{
+  "id": "zhufeng2016/v2-g11-f3",
+  "title": "v2 G11 F3",
+  "code_file": "v2_g11_f3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "zhufeng2016/llm-lab-v2-utils",
+    "zhufeng2016/llm-lab-v2-data",
+    "zhufeng2016/llm-lab-v2-train-sets"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache",
+    "ycheng22/v2-vllm-wheels",
+    "ycheng22/v2-g03-imitation"
+  ],
+  "model_sources": []
+}

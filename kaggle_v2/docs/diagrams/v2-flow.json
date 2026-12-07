@@ -1,0 +1,221 @@
+{
+ "schema_version": 2,
+ "diagram_type": "workflow",
+ "meta": {
+  "title": "Kaggle v2 experiment flow",
+  "quality_profile": "showcase",
+  "locale": "en",
+  "legend": {
+   "mode": "hidden"
+  },
+  "output": "kaggle_v2/docs/diagrams/v2-flow.html"
+ },
+ "lanes": [
+  {
+   "id": "rl",
+   "label": "Code: reward"
+  },
+  {
+   "id": "base",
+   "label": "Foundation"
+  },
+  {
+   "id": "code",
+   "label": "Code: imitate"
+  },
+  {
+   "id": "fin",
+   "label": "Fintech"
+  },
+  {
+   "id": "final",
+   "label": "Evidence"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p0",
+   "label": "Prepare",
+   "fromCol": 0,
+   "toCol": 1
+  },
+  {
+   "id": "p1",
+   "label": "Imitate",
+   "fromCol": 2,
+   "toCol": 3,
+   "variant": "emphasis"
+  },
+  {
+   "id": "p2",
+   "label": "Reinforce and combine",
+   "fromCol": 4,
+   "toCol": 5
+  }
+ ],
+ "mainPath": [
+  "data",
+  "baselines",
+  "samples",
+  "imitate",
+  "combine",
+  "freeze",
+  "report"
+ ],
+ "nodes": [
+  {
+   "id": "data",
+   "lane": "base",
+   "col": 0,
+   "type": "database",
+   "label": "Frozen data",
+   "sublabel": "hashed splits, verifier v2"
+  },
+  {
+   "id": "baselines",
+   "lane": "base",
+   "col": 1,
+   "type": "backend",
+   "label": "Baselines",
+   "sublabel": "2B and 4B, think on/off"
+  },
+  {
+   "id": "samples",
+   "lane": "base",
+   "col": 2,
+   "type": "security",
+   "label": "Teacher gate G1",
+   "sublabel": "then verified samples"
+  },
+  {
+   "id": "imitate",
+   "lane": "code",
+   "col": 3,
+   "type": "backend",
+   "label": "SFT, RFT, distill",
+   "sublabel": "S1 S2 D1 D2, DPO P1"
+  },
+  {
+   "id": "grpo",
+   "lane": "rl",
+   "col": 2,
+   "type": "messagebus",
+   "label": "GRPO, mining",
+   "sublabel": "R1, M1"
+  },
+  {
+   "id": "combine",
+   "lane": "code",
+   "col": 4,
+   "type": "messagebus",
+   "label": "Best imitation + GRPO",
+   "sublabel": "C1"
+  },
+  {
+   "id": "skill",
+   "lane": "fin",
+   "col": 2,
+   "type": "backend",
+   "label": "Fintech arms",
+   "sublabel": "FinQA F1-F3, rules K0-K3"
+  },
+  {
+   "id": "freeze",
+   "lane": "final",
+   "col": 4,
+   "type": "security",
+   "label": "Frozen test",
+   "sublabel": "configs hashed first"
+  },
+  {
+   "id": "report",
+   "lane": "final",
+   "col": 5,
+   "type": "frontend",
+   "label": "Report and blog",
+   "sublabel": "gain, transfer, cost"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "data",
+   "to": "baselines",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e2",
+   "from": "baselines",
+   "to": "samples",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e3",
+   "from": "samples",
+   "to": "imitate",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e4",
+   "from": "baselines",
+   "to": "grpo",
+   "variant": "default"
+  },
+  {
+   "id": "e6",
+   "from": "imitate",
+   "to": "combine",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e5",
+   "from": "samples",
+   "to": "skill",
+   "variant": "default"
+  },
+  {
+   "id": "e7",
+   "from": "combine",
+   "to": "freeze",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e12",
+   "from": "grpo",
+   "to": "freeze",
+   "variant": "default"
+  },
+  {
+   "id": "e10",
+   "from": "freeze",
+   "to": "report",
+   "variant": "emphasis"
+  },
+  {
+   "id": "e9",
+   "from": "skill",
+   "to": "freeze",
+   "variant": "default",
+   "fromSide": "bottom",
+   "toSide": "left"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Headline arms, three seeds",
+   "items": [
+    "S1 SFT, D1 sequence distillation, R1 GRPO",
+    "C1 imitation then GRPO, F3 FinQA GRPO"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Independent starts",
+   "items": [
+    "GRPO (R1, M1, F3) starts from the base model",
+    "Regulation study and FinQA arms also start from base"
+   ]
+  }
+ ]
+}

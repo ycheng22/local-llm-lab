@@ -1,0 +1,8 @@
+{
+  "title": "LLM Lab v2 Utils",
+  "subtitle": "Shared Python library for the Local LLM Lab v2 notebooks",
+  "id": "ycheng22/llm-lab-v2-utils",
+  "licenses": [{"name": "Apache 2.0"}],
+  "keywords": ["llm", "code-generation"],
+  "description": "lab2: verifier v2, startup helper, generation helper, metrics. See kaggle_v2/PLAN.md."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ycheng22/v2-vllm-wheels",
+  "title": "v2 Vllm Wheels",
+  "code_file": "v2_vllm_wheels.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

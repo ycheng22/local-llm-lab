@@ -1,0 +1,9 @@
+{
+ "source": "fin_train.jsonl gold programs, prompts of f2.jsonl",
+ "f2_prompts": 1565,
+ "f1_rows": 1565,
+ "dropped": {},
+ "sha256": {
+  "f1.jsonl": "7162de41678b567bbdf29719bd74b5d29c24c1c14ac094f6793e3a315c887047"
+ }
+}
