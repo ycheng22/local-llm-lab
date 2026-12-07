@@ -64,8 +64,8 @@ Order of work for [PLAN.md](PLAN.md). CPU steps use no quota. Each step lists it
 - [x] **7.1** Statistics, Holm correction, failure mix, reward-hacking check, test-time curves, cost table. (`tools/phase7.py`, 2026-12-06)
 - [x] **7.2** `REPORT.md`, figures, `docs/LOG.md`, root README headline update. (2026-12-06)
 - [x] **7.3** Eight blog posts, with matplotlib charts and Archify diagrams. (2026-12-06)
-- [x] **7.4** Adapter and model card prepared locally; ask before upload. (`release/qwen3.5-2b-code-c1/`; upload awaits approval)
-- [x] **7.5** Pull and check every Kaggle output; ask before committing. (40 of 40 pulled and checked; commit awaits approval)
+- [x] **7.4** Adapter and model card prepared locally; ask before upload. (`release/qwen3.5-2b-code-c1/`; uploaded 2026-12-07 to the private HF repo `ycheng22/qwen3.5-2b-code-c1-lora`, weights hash verified)
+- [x] **7.5** Pull and check every Kaggle output; ask before committing. (40 of 40 pulled and checked; committed on `kaggle-v2` as f9683e1 and f312c5d)
 
 ## After every GPU session
 

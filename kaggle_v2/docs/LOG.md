@@ -572,14 +572,15 @@ F1 minus F3 on FinQA: +7.4 pt [+4.3, +10.7].
 - the verifier data-flow diagram drawn with Archify (`blog/diagrams/verifier.html`/`.svg`; its source is `verifier.json`);
 - the existing `docs/diagrams/v2-flow.svg`.
 
-**7.4 Release, prepared locally and not uploaded.** `release/qwen3.5-2b-code-c1/` holds C1 seed 42, chosen by dev Pass@1 (57.1%) before the test set was opened.
+**7.4 Release.** `release/qwen3.5-2b-code-c1/` holds C1 seed 42, chosen by dev Pass@1 (57.1%) before the test set was opened.
 - **Packaging.** `tools/build_release.py` concatenates the frozen D1 and C1 adapters into one rank-32 adapter (alpha 64) that loads directly on Qwen3.5-2B. It is exact up to fp16 storage; `B@A` matched the sum within 1e-4 for all 96 modules. The source hashes, checked against `frozen_runs.json`, are in `provenance.json`.
 - **Model card.** `README.md`, with the test results of the seed and of the arm.
 - **Caveat.** The combined file itself was not re-evaluated.
+- **Upload (2026-12-07).** Published, after approval, as the private Hugging Face model repo `ycheng22/qwen3.5-2b-code-c1-lora`. The four files are `README.md`, `adapter_config.json`, `provenance.json` and `adapter_model.safetensors`. The Hub LFS SHA-256 of the weights is `a8732398…`, which matches `provenance.json`.
 
 **7.5 Output check.** All 40 v2 kernels on both accounts (27 on `ycheng22`, 13 on `zhufeng2016`) have a non-empty local pull. Every non-zero exit code in the session summaries is a known, logged event:
 - G-03 deadline skips, finished by G-03b;
 - the failed G-10 F3 seed-42 attempt;
 - the F2 timing probe.
 
-Every scoring session has its `score_summary.json`. Nothing is committed or published; both wait for approval.
+Every scoring session has its `score_summary.json`. After approval, the study was committed on branch `kaggle-v2` (f9683e1, f312c5d); it has not been pushed.
