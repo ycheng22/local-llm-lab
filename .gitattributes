@@ -1,0 +1,4 @@
+# Frozen, hash-pinned files: keep bytes exact on every checkout (MANIFEST.sha256, frozen_runs.json)
+kaggle_v2/data/** -text
+kaggle_v2/train_sets/** -text
+kaggle_v2/reports/*.json -text
