@@ -1,0 +1,21 @@
+{
+  "id": "ycheng22/v2-g10t-timing",
+  "title": "v2 G10t Timing",
+  "code_file": "v2_g10t_timing.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ycheng22/llm-lab-v2-utils",
+    "ycheng22/llm-lab-v2-data",
+    "ycheng22/llm-lab-v2-train-sets"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache"
+  ],
+  "model_sources": []
+}

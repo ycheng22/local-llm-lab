@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "94f1f171-5c49-460f-91f8-49f24f011cc6",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "d:\\Github_Clones\\local-llm-lab\\.archify\\dataflow-verifier-20261206-153227\\candidate.json",
+  "output": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\blog\\diagrams\\verifier.html",
+  "specification": {
+    "sha256": "1f1a453c8e8259141505f81121b74cb347183e359a30b7e9fe7bc27a92dc1db7",
+    "bytes": 3612
+  },
+  "artifact": {
+    "sha256": "5d8c4f5605b492678f87cdd1e29591a17c887e40cb2522a6d662f4f6d3fd87cf",
+    "bytes": 931551
+  }
+}

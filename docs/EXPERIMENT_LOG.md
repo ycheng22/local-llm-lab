@@ -171,6 +171,18 @@
    - The 4B model demonstrated significantly stronger semantic error comprehension (e.g., recognizing function name mismatches and algorithm boundary conditions) and faster convergence (4.83 avg steps).
    - Peak VRAM for 4B in 4-bit was ~3.5 GB, confirming that 4B parameter models can run full autonomous coding loops on consumer 8GB GPUs.
 
+## v1 errata (logged 2026-11-30, found while designing v2; v1 is closed and was not re-run)
+
+1. **4B ran in thinking mode, 2B did not.** The Qwen3.5 chat template enables thinking by default for 4B and 9B, and disables it by default for 0.8B and 2B. v1 never set `enable_thinking`. All 4B generations (x03, x04, NB 11, x08s) therefore used thinking, and all 2B generations did not.
+   - The "90.4% truncated" 4B samples (item 15) were thinking blocks that ran out of tokens.
+   - Every 4B-vs-2B comparison (items 15, 16, 17), the "agents help at 4B but not 2B" conclusion and the 4B GRPO no-go (item 21) mix model size with thinking mode. None is a clean model-size result.
+   - Every 2B-vs-2B result is unaffected.
+2. **4B code was sometimes extracted from the thinking text.** `extract_code` takes the first code block. Among 4B samples that finished thinking, that block was inside the thinking for 188 of 232 (x03, 384 tokens) and 201 of 242 (x04, 768 tokens), so a draft may have been graded instead of the final answer.
+3. **Execution was not offline.** 22 of 23 v1 notebooks set `enable_internet: true`, so statements that generated code ran "internet off" are wrong. It ran in an ephemeral Kaggle container, under rlimits and timeouts, with network access available.
+4. **The verifier could be spoofed.** Candidate code runs in the same process as the tests and success is a predictable `ALL_PASS:<n>` line on stdout. No case of this was searched for or observed.
+
+v2 (`kaggle_v2/`) fixes all four.
+
 ## Kaggle Migration (Phases 0-3 re-run on free T4x2, with corrections)
 
 **Status:** Complete through Phase 6.5 (all notebooks 00-11 and extension runs x02-x08s done, results below; Step 19j and the full 4B GRPO run intentionally not run, see Limitations in *Final Results*). Phase 7 dashboard: see *Final Results* at the end of this file. Plan and the full change log: [docs/kaggle_migration_plan.md](kaggle_migration_plan.md) (section 0).

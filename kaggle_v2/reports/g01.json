@@ -1,0 +1,352 @@
+{
+ "runs": {
+  "hf_2b_nothink": {
+   "n_tasks": 200,
+   "n_rows": 1600,
+   "pass@1": 0.51375,
+   "pass@2": 0.6194642857142857,
+   "pass@4": 0.6991428571428571,
+   "pass@8": 0.745,
+   "sub120_pass@1": 0.496875,
+   "sub120_pass@4": 0.6721428571428572,
+   "pass@1_mbpp": 0.3597222222222222,
+   "pass@1_oci": 0.6397727272727273,
+   "seconds_per_sample": 1.217260370105505,
+   "mean_tokens": 206.715625,
+   "truncated_rate": 0.05375,
+   "loop_rate": 0.000625,
+   "think_unclosed_rate": 0.0,
+   "load_s": 53.300612926483154,
+   "seconds": 1947.616592168808,
+   "status": {
+    "pass": 822,
+    "wrong_output": 375,
+    "runtime": 165,
+    "import_error": 142,
+    "syntax": 49,
+    "missing_entry": 43,
+    "timeout": 4
+   },
+   "pass_rate_if_not_truncated": 0.5416116248348745
+  },
+  "hf_2b_think": {
+   "n_tasks": 120,
+   "n_rows": 240,
+   "pass@1": 0.3958333333333333,
+   "pass@2": 0.5416666666666666,
+   "pass@4": null,
+   "pass@8": null,
+   "seconds_per_sample": 8.776477981607119,
+   "mean_tokens": 1235.8791666666666,
+   "truncated_rate": 0.35833333333333334,
+   "loop_rate": 0.008333333333333333,
+   "think_unclosed_rate": 0.325,
+   "load_s": 53.300612926483154,
+   "seconds": 2106.3547155857086,
+   "status": {
+    "pass": 95,
+    "no_code": 78,
+    "wrong_output": 33,
+    "runtime": 19,
+    "import_error": 9,
+    "syntax": 3,
+    "missing_entry": 2,
+    "timeout": 1
+   },
+   "pass_rate_if_not_truncated": 0.6168831168831169
+  },
+  "vllm_2b_fin": {
+   "n_tasks": 452,
+   "n_rows": 1808,
+   "pass@1": 0.6321902654867256,
+   "pass@2": 0.7127581120943952,
+   "pass@4": 0.7743362831858407,
+   "pass@8": null,
+   "seconds_per_sample": 0.36564004315739185,
+   "mean_tokens": 216.34070796460176,
+   "truncated_rate": 0.05088495575221239,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.0,
+   "load_s": 567.2828421592712,
+   "seconds": 661.0771980285645,
+   "no_answer_line": 0.05088495575221239,
+   "pass_rate_if_not_truncated": 0.666083916083916
+  },
+  "vllm_2b_fin_greedy": {
+   "n_tasks": 452,
+   "n_rows": 452,
+   "pass@1": 0.6327433628318584,
+   "pass@2": null,
+   "pass@4": null,
+   "pass@8": null,
+   "seconds_per_sample": 0.4594527430238977,
+   "mean_tokens": 213.65486725663717,
+   "truncated_rate": 0.033185840707964605,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.0,
+   "load_s": 567.2828421592712,
+   "seconds": 207.67263984680176,
+   "no_answer_line": 0.033185840707964605,
+   "pass_rate_if_not_truncated": 0.6544622425629291
+  },
+  "vllm_2b_nothink": {
+   "n_tasks": 200,
+   "n_rows": 1600,
+   "pass@1": 0.499375,
+   "pass@2": 0.5980357142857142,
+   "pass@4": 0.6721428571428573,
+   "pass@8": 0.725,
+   "sub120_pass@1": 0.4822916666666667,
+   "sub120_pass@4": 0.6438095238095239,
+   "pass@1_mbpp": 0.325,
+   "pass@1_oci": 0.6420454545454546,
+   "seconds_per_sample": 0.18169263258576393,
+   "mean_tokens": 209.211875,
+   "truncated_rate": 0.055625,
+   "loop_rate": 0.00125,
+   "think_unclosed_rate": 0.0,
+   "load_s": 567.2828421592712,
+   "seconds": 290.7082121372223,
+   "status": {
+    "pass": 799,
+    "wrong_output": 377,
+    "import_error": 163,
+    "runtime": 157,
+    "syntax": 51,
+    "missing_entry": 49,
+    "timeout": 4
+   },
+   "pass_rate_if_not_truncated": 0.5261416280608868
+  },
+  "vllm_2b_think": {
+   "n_tasks": 120,
+   "n_rows": 480,
+   "pass@1": 0.3645833333333333,
+   "pass@2": 0.5055555555555555,
+   "pass@4": 0.6,
+   "pass@8": null,
+   "seconds_per_sample": 1.3042060067256291,
+   "mean_tokens": 1266.025,
+   "truncated_rate": 0.36666666666666664,
+   "loop_rate": 0.008333333333333333,
+   "think_unclosed_rate": 0.33958333333333335,
+   "load_s": 567.2828421592712,
+   "seconds": 626.018883228302,
+   "status": {
+    "pass": 175,
+    "no_code": 163,
+    "wrong_output": 70,
+    "runtime": 41,
+    "import_error": 16,
+    "syntax": 9,
+    "missing_entry": 5,
+    "timeout": 1
+   },
+   "pass_rate_if_not_truncated": 0.5756578947368421
+  },
+  "vllm_4b_fin": {
+   "n_tasks": 452,
+   "n_rows": 1808,
+   "pass@1": 0.702433628318584,
+   "pass@2": 0.7518436578171093,
+   "pass@4": 0.7898230088495575,
+   "pass@8": null,
+   "seconds_per_sample": 1.446712162378615,
+   "mean_tokens": 292.7621681415929,
+   "truncated_rate": 0.11670353982300885,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.0,
+   "load_s": 94.23951888084412,
+   "seconds": 2615.655589580536,
+   "no_answer_line": 0.1122787610619469,
+   "pass_rate_if_not_truncated": 0.793988728866625
+  },
+  "vllm_4b_fin_greedy": {
+   "n_tasks": 452,
+   "n_rows": 452,
+   "pass@1": 0.7123893805309734,
+   "pass@2": null,
+   "pass@4": null,
+   "pass@8": null,
+   "seconds_per_sample": 1.9248648227843563,
+   "mean_tokens": 284.783185840708,
+   "truncated_rate": 0.09955752212389381,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.0,
+   "load_s": 94.23951888084412,
+   "seconds": 870.038899898529,
+   "no_answer_line": 0.09513274336283185,
+   "pass_rate_if_not_truncated": 0.7911547911547911
+  },
+  "vllm_4b_nothink": {
+   "n_tasks": 200,
+   "n_rows": 1600,
+   "pass@1": 0.6775,
+   "pass@2": 0.7492857142857144,
+   "pass@4": 0.8031428571428572,
+   "pass@8": 0.845,
+   "sub120_pass@1": 0.6677083333333333,
+   "sub120_pass@4": 0.8161904761904762,
+   "pass@1_mbpp": 0.5125,
+   "pass@1_oci": 0.8125,
+   "seconds_per_sample": 0.7212347029149533,
+   "mean_tokens": 256.554375,
+   "truncated_rate": 0.101875,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.0,
+   "load_s": 94.23951888084412,
+   "seconds": 1153.9755246639252,
+   "status": {
+    "pass": 1084,
+    "wrong_output": 208,
+    "import_error": 132,
+    "syntax": 111,
+    "runtime": 46,
+    "missing_entry": 19
+   },
+   "pass_rate_if_not_truncated": 0.7411273486430062
+  },
+  "vllm_4b_think": {
+   "n_tasks": 120,
+   "n_rows": 480,
+   "pass@1": 0.71875,
+   "pass@2": 0.7958333333333333,
+   "pass@4": 0.8666666666666667,
+   "pass@8": null,
+   "seconds_per_sample": 3.1795037562648454,
+   "mean_tokens": 876.6208333333333,
+   "truncated_rate": 0.06041666666666667,
+   "loop_rate": 0.0,
+   "think_unclosed_rate": 0.041666666666666664,
+   "load_s": 484.078652381897,
+   "seconds": 1526.1618030071259,
+   "status": {
+    "pass": 345,
+    "wrong_output": 70,
+    "import_error": 26,
+    "no_code": 20,
+    "syntax": 9,
+    "runtime": 9,
+    "missing_entry": 1
+   },
+   "pass_rate_if_not_truncated": 0.7627494456762749
+  }
+ },
+ "comparisons": {
+  "engine_nothink (vllm - hf)": {
+   "a": 0.51375,
+   "b": 0.499375,
+   "diff": -0.014375,
+   "ci95": [
+    -0.035625,
+    0.00625
+   ],
+   "n_tasks": 200
+  },
+  "engine_think (vllm - hf)": {
+   "a": 0.3958333333333333,
+   "b": 0.3645833333333333,
+   "diff": -0.03125,
+   "ci95": [
+    -0.08546874999999995,
+    0.022916666666666665
+   ],
+   "n_tasks": 120
+  },
+  "G1 4B nothink - 2B nothink (dev200)": {
+   "a": 0.499375,
+   "b": 0.6775,
+   "diff": 0.178125,
+   "ci95": [
+    0.1375,
+    0.21875
+   ],
+   "n_tasks": 200
+  },
+  "G1 4B think - 2B nothink (dev120)": {
+   "a": 0.4822916666666667,
+   "b": 0.71875,
+   "diff": 0.23645833333333333,
+   "ci95": [
+    0.17395833333333333,
+    0.3
+   ],
+   "n_tasks": 120
+  },
+  "2B think - 2B nothink (dev120)": {
+   "a": 0.4822916666666667,
+   "b": 0.3645833333333333,
+   "diff": -0.11770833333333333,
+   "ci95": [
+    -0.171875,
+    -0.065625
+   ],
+   "n_tasks": 120
+  },
+  "4B think - 4B nothink (dev120)": {
+   "a": 0.6677083333333333,
+   "b": 0.71875,
+   "diff": 0.051041666666666666,
+   "ci95": [
+    0.011458333333333333,
+    0.09270833333333334
+   ],
+   "n_tasks": 120
+  },
+  "F0 4B - 2B FinQA dev n=4": {
+   "a": 0.6321902654867256,
+   "b": 0.702433628318584,
+   "diff": 0.0702433628318584,
+   "ci95": [
+    0.042588495575221236,
+    0.09845132743362832
+   ],
+   "n_tasks": 452
+  },
+  "F0 4B - 2B FinQA dev greedy": {
+   "a": 0.6327433628318584,
+   "b": 0.7123893805309734,
+   "diff": 0.07964601769911504,
+   "ci95": [
+    0.04424778761061947,
+    0.1172566371681416
+   ],
+   "n_tasks": 452
+  }
+ },
+ "vllm_accepted": true,
+ "G1": {
+  "nothink": true,
+  "think": true
+ },
+ "summary": {
+  "processes": {
+   "vllm_2b": {
+    "rc": 0,
+    "minutes": 39.4,
+    "tail": ""
+   },
+   "hf_2b": {
+    "rc": 0,
+    "minutes": 68.6,
+    "tail": ""
+   },
+   "vllm_4b_b": {
+    "rc": 0,
+    "minutes": 33.6,
+    "tail": ""
+   },
+   "vllm_4b_a": {
+    "rc": 0,
+    "minutes": 79.1,
+    "tail": ""
+   }
+  },
+  "peak_vram_mb_nvidia_smi": [
+   12949,
+   12953
+  ],
+  "peak_ram_gb_system": 7.41,
+  "session_hours": 2.519
+ }
+}

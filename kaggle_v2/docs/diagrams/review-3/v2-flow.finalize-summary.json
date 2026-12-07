@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.json",
+    "sha256": "c55521192931fe0aeafd81323925664e84dc989a90ad52b381973233e30bef07",
+    "bytes": 3830
+  },
+  "artifact": {
+    "path": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\v2-flow.html",
+    "sha256": "8de388386652694cafdc6986e2782983ae3a1f776d74188d47cba4403a9ad189",
+    "bytes": 933186
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\review-3\\v2-flow.finalize.json",
+    "summaryReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\review-3\\v2-flow.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Github_Clones\\local-llm-lab\\kaggle_v2\\docs\\diagrams\\review-3\\v2-flow.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.1",
+    "availableVersion": "3.3.3",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.3",
+    "severity": "normal",
+    "summary": "Adds validate --json --with-layout and Atlas directed file imports; fixes Workflow clearance, Sequence WebM pulses, and Code Analysis recovery.",
+    "checkedAt": "2026-12-01T02:51:55.864Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.1 → 3.3.3. A previous check at 2026-12-01T02:51:55.864Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.3. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:2a03c40b9038e40108b92afa551c4934e5dd395aa27f0556d01223eb367ba4c3"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5329,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

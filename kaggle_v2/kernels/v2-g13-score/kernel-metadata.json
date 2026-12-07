@@ -1,0 +1,21 @@
+{
+  "id": "KAGGLE_USER/v2-g13-score",
+  "title": "v2 G13 Score",
+  "code_file": "v2_g13_score.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "KAGGLE_USER/llm-lab-v2-utils",
+    "KAGGLE_USER/llm-lab-v2-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "ycheng22/v2-startup-cache",
+    "KAGGLE_USER/v2-g13-f3-k"
+  ],
+  "model_sources": []
+}

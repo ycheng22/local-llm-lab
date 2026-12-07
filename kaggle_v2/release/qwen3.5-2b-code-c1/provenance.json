@@ -1,0 +1,8 @@
+{
+ "built_from": {
+  "v2_d1_lr2e-4_seed42": "b4260e8286f88056f04a41417b14ce60360951cefb634a103a71a4bfc3c76153",
+  "v2_c1_seed42": "30d372dabfddde4b40a81e9fa997d6a426e3384632f4d16d0cf9a6d9dd3a3b53"
+ },
+ "method": "rank concatenation, exact up to fp16 storage",
+ "adapter_sha256": "a8732398abf52438ef4647451207ade32affd419e1ef8851d8961bebd6b90be6"
+}

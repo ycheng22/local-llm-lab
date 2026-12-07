@@ -27,13 +27,17 @@ Held-out MBPP, 100 frozen tasks, 8 samples per task, temperature 0.7, 384-token 
 
 ![Pass@1 gain per training GPU hour](reports/figures_final/f2_roi.png)
 
+> **Erratum (2026-11-30):** the 4B model ran in thinking mode and the 2B model did not (different chat-template defaults), so every 4B-vs-2B statement on this page, including the agent result, mixes model size with thinking mode and should not be quoted. The 2B-vs-2B results are unaffected. Details: [v1 errata](docs/EXPERIMENT_LOG.md#v1-errata-logged-2026-11-30-found-while-designing-v2-v1-is-closed-and-was-not-re-run).
+
+> **v2 complete (2026-12-06):** all phases are done; the full write-up is in the [v2 report](kaggle_v2/REPORT.md), with an [8-post blog series](kaggle_v2/blog/README.md). Frozen test sets, Qwen3.5-2B, non-thinking, MBPP+ Pass@1 (378 tasks, n=8; three seeds per headline arm). Base 2B 43.0%, 4B 63.4%. Distillation from verified 4B answers (D1) 52.1%, +11.9 pt over fine-tuning on the dataset's reference solutions (S1, 40.3%, which is -2.7 pt against the base; not significant after Holm). GRPO with a unit-test reward (R1) 50.7%, +7.7 pt over the base. GRPO started from D1 (C1) 53.5%, +2.8 pt over R1 [+0.4, +5.3]. All four headline claims H2-H5 survive the Holm correction, with the same sign in every seed. On HumanEval+ (OOD), every trained arm except S1 and DPO gains about +5 pt. On FinQA (base 64.8%, 4B 75.1%): GRPO (F3) 67.8%, +3.0 pt; SFT on gold-program rationales (F1) 75.2% and on verified 4B rationales (F2) 73.4%, one seed each. F1 loses 5.1 pt on TAT-QA and 13.7 pt on MBPP+, while F2 and F3 lose nothing. Code training leaves FinQA unchanged. One untuned DPO run collapsed into overlong answers (-12.9 pt), and thinking mode does not help the 2B. The regulation-knowledge track was cut (14% of its model-written questions were wrong). Per GPU hour, GRPO from the base (+7.7 pt for 1.3 h) was the best buy; the whole study used 47.5 free T4 hours. See the [report](kaggle_v2/REPORT.md), [plan](kaggle_v2/PLAN.md) and [log](kaggle_v2/docs/LOG.md).
+
 Limitations are listed [below](#limitations); please read them before quoting any number.
 
 ## What makes it trustworthy
 
 - **Frozen, hashed data.** The held-out set is never modified. Every data file's SHA-256 is in [`MANIFEST.sha256`](kaggle/datasets/llm-lab-data/MANIFEST.sha256), with leakage audits between train, dev and test.
 - **Statistics, not point estimates.** Paired bootstrap confidence intervals, unbiased Pass@k, and three training seeds, so the gap that counts is the one larger than seed noise (3.3 points).
-- **Sandboxed execution.** Generated code never runs on the host. It runs in an isolated, offline container with CPU, memory and time limits.
+- **Sandboxed execution.** Generated code never runs on the host. It runs in an ephemeral Kaggle container with CPU, memory and time limits (network access was enabled in v1; see the errata).
 - **Reward is only unit tests.** One reward term (all tests pass), no shaping.
 - **Every run is reproducible.** Unique experiment IDs, saved configs, recorded parent checkpoints, and a notebook generator per experiment.
 - **Mistakes are documented.** An early local prototype used a prompt that never named the function the tests call, so its MBPP numbers were invalid. The Kaggle re-run found and fixed this (base Pass@1 went from 2.9% to 40.6%). A hidden 90% truncation of 4B outputs briefly reversed a conclusion until it was caught. Both are written up.
