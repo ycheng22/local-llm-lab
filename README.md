@@ -241,6 +241,208 @@ bash kaggle_v2/scripts/kg.sh push v2-g05-r1
 bash kaggle_v2/scripts/kg.sh pull v2-g05-r1           # new timestamped folder
 ```
 
+## Cheatsheet: every term in one place
+
+Every term and technique from the notebooks, grouped by topic. The number is the round where each one first matters: 1 is the local prototype, 2 is v1 on Kaggle, and 3 is v2.
+
+### The basics
+
+- **LLM (large language model):** a model that writes text, or code, by predicting what comes next. *(1)*
+- **Parameters (2B, 4B):** the numbers a model learns. Our student has about 2 billion, our teacher about 4 billion. *(1)*
+- **Qwen3.5:** the open model family we use. The 2B is the student and the 4B is the teacher. *(1)*
+- **Token:** the small piece of text a model reads and writes. *(1)*
+- **Base model:** the model as downloaded, before our training. The post calls it "untrained". *(1)*
+- **Post-training:** extra training that improves a finished model at one skill. Everything in this lab is post-training. *(1)*
+- **Checkpoint:** a saved copy of a model, or of its add-ons, at one point in training. *(1)*
+- **Parent checkpoint:** the model a run started from. Every result records it. *(1)*
+- **Prompt and completion:** what we send the model, and what it writes back. *(1)*
+- **Chat template:** the exact layout of system, user and assistant messages that the model expects. *(1)*
+- **Logits and log-probabilities:** the raw score the model gives every possible next token, and the same score as the logarithm of a probability. *(2)*
+- **Thinking mode:** the model writes out its reasoning before the answer. It can be switched on or off. *(3)*
+
+### Fitting training on a small GPU
+
+- **GPU and CPU:** the graphics card, which does the training, and the ordinary processor, which we use for grading. *(1)*
+- **VRAM:** the memory on the graphics card. It is usually the first limit you hit. *(1)*
+- **LoRA (low-rank adaptation):** freeze the model and train small add-on matrices instead. *(1)*
+- **Adapter:** the file with those add-ons. Ours touch well under 1% of the parameters. *(1)*
+- **Rank (r):** the size of the add-ons. We use r = 16. *(1)*
+- **Merging:** folding an adapter into the model's weights, which makes generation faster. *(2)*
+- **Quantization (4-bit, NF4):** storing weights with fewer bits to save memory. *(1)*
+- **QLoRA:** LoRA on top of a 4-bit model. This is how round 1 fits in 8 GB. *(1)*
+- **fp16, bf16 and fp32:** number formats with 16 or 32 bits. A T4 has no native bf16, so fp16 was over twice as fast there. *(2)*
+- **Loss scaling:** multiplying the loss so that tiny fp16 numbers don't vanish. If the scale starts too high, the first updates are skipped. *(3)*
+- **Gradient checkpointing:** recomputing some values instead of storing them. Slower, but it needs less memory. *(1)*
+- **Gradient accumulation:** adding up several small batches before one update, to imitate a bigger batch. *(1)*
+- **Out of memory (OOM):** the job needs more VRAM than the card has, and stops. *(2)*
+- **KV cache:** what the model remembers of the text so far while writing. It takes memory too. *(2)*
+
+### Training vocabulary
+
+- **Loss:** a number for how far the model is from the target. Training pushes it down. *(1)*
+- **Epoch, step and batch:** one pass over the data, one update of the model, and the examples used for that update. *(1)*
+- **Learning rate:** how big each update is. *(1)*
+- **Warmup and cosine schedule:** start with small updates, then shrink them smoothly toward the end. *(3)*
+- **Gradient norm:** the size of an update. A value that isn't a number means the update was lost. *(3)*
+- **Early stopping:** ending a run before its planned length. *(1)*
+- **Overfitting:** learning the training examples so closely that new ones suffer. *(2)*
+
+### Teaching by example
+
+- **SFT (supervised fine-tuning):** show a task and a good answer, and train the model to reproduce the answer. *(1)*
+- **Reference solution:** the official answer that comes with a dataset. *(1)*
+- **Completion-only loss:** train on the answer and ignore the prompt. *(3)*
+- **RFT (rejection-sampling fine-tuning):** let the model answer many times, keep what passes the tests, and train on that. *(3)*
+- **Distillation:** a smaller model learns from a bigger one. *(3)*
+- **Teacher and student:** the bigger model and the smaller one in distillation. *(3)*
+- **Sequence distillation:** the student trains on answers that the teacher wrote. This is our version. *(3)*
+- **On-policy distillation:** the teacher scores the student's own words, token by token. It didn't fit on a T4, so we dropped it. *(3)*
+- **DPO (direct preference optimization):** learn from pairs of answers, one good and one bad. *(3)*
+- **Preference pair:** one such pair. Ours are a passing and a failing answer to the same task. *(3)*
+- **DPO margin:** how much more likely the good answer is than the bad one. Ours grew while both became unlikely. *(3)*
+- **Continued pre-training:** training on raw text instead of questions and answers. *(3)*
+- **Rationale:** the worked steps that lead to an answer. *(3)*
+
+### Teaching by practice
+
+- **RL (reinforcement learning):** try something, get a score, and do more of what scored well. *(1)*
+- **RLVR (RL with verifiable rewards):** RL in which a program, not a person, gives the score. *(1)*
+- **GRPO (group relative policy optimization):** write a group of answers, score them, and favor those above the group's average. *(1)*
+- **Value network:** a second model that predicts scores in older RL methods. GRPO doesn't need one. *(2)*
+- **Group size (G):** answers per task and step. We used 4 in rounds 1 and 2, and 8 in round 3. *(1)*
+- **Rollout:** one answer the model writes during practice. *(2)*
+- **Reward:** the score for one answer. *(1)*
+- **Binary reward:** 1 if every test passes, 0 if not. We add nothing else. *(1)*
+- **Reward variance:** how much the scores in a group differ. All passes or all fails means zero, and nothing to learn. *(2)*
+- **Reward hacking:** getting the reward without doing the task. *(3)*
+- **Hard-example mining:** finding the tasks a model solves only sometimes and training on those. *(1)*
+- **Solved, borderline, hard and impossible:** our mining labels, from the number of passes in four tries. *(1)*
+- **Learnable tasks:** the 97 tasks that the untrained model solved 1 to 3 times out of 4. *(2)*
+
+### Writing answers
+
+- **Inference:** using a model to write answers, without training it. *(1)*
+- **Sampling:** picking each next token with some chance, so that every try can differ. *(1)*
+- **Temperature:** how adventurous that choice is. We mostly use 0.7. *(1)*
+- **Top-p:** choose only among the most likely tokens that together reach a set probability, here 0.9. *(1)*
+- **Greedy decoding:** always take the most likely token. *(2)*
+- **Token cap:** the longest answer we allow. In round 3 that is 512 tokens, or 2,048 with thinking. *(2)*
+- **Truncation:** an answer cut off by the cap. For code, that nearly always means a fail. *(2)*
+- **Thinking loop:** a model that repeats itself while reasoning and never reaches an answer. *(3)*
+- **Test-time scaling:** spending more compute when answering instead of when training. *(1)*
+- **Best-of-N:** ask for N answers and count the task as solved if any passes. *(1)*
+- **Visible-test selection:** submit an answer that passes the example shown in the prompt. Unlike best-of-N, you can do this in real use. *(2)*
+- **Oracle:** a perfect judge that knows which answer is right. It shows the ceiling, not something you can ship. *(2)*
+- **False friend:** an answer that passes the example and fails the hidden tests. *(2)*
+- **Throughput:** tokens or answers per second. *(2)*
+- **Latency:** how long one answer takes. *(1)*
+- **Batching:** writing many answers at the same time. *(2)*
+- **Padding and parity check:** short prompts are filled up to equal length in a batch, so we checked that batched answers get the same verdicts as single ones. *(3)*
+- **vLLM:** a fast engine for writing answers. *(3)*
+
+### Agents
+
+- **Agent:** a model that works in steps and can use tools. *(1)*
+- **Single-shot:** one answer, with no tools and no second chance. This is what we compare agents with. *(2)*
+- **ReAct loop:** think, act, read the result, repeat. *(1)*
+- **Tools:** the actions on offer. Ours read a file, write a file, run the tests, and submit. *(1)*
+- **Recovery rate:** the share of first failures that the agent goes on to fix. *(1)*
+- **Steps to success:** how many actions a solved task took on average. *(1)*
+- **Hidden-test leak:** our first agent could see the hidden tests. We fixed it in round 2. *(2)*
+
+### Checking code
+
+- **Unit test:** a call with a known correct result, such as `prime_num(13) == True`. *(1)*
+- **Visible and hidden tests:** the example shown in the prompt, and the tests used for grading. *(1)*
+- **Verifier:** the program that runs an answer against the tests and gives the verdict. *(1)*
+- **Sandbox:** a closed-off place to run code that you don't trust. *(1)*
+- **Container (Docker):** the sandbox we used in round 1. *(1)*
+- **Child process:** a separate program started for one answer, so that it can't touch the grader. *(2)*
+- **Resource limits and timeout:** caps on memory, processor time and waiting. *(1)*
+- **Audit hook:** a Python feature that lets us block file, network and process access. *(3)*
+- **Unprivileged user:** the child runs as `nobody`, an account that can do almost nothing. *(3)*
+- **Attack suite:** 29 programs that try to cheat the verifier, plus 12 honest ones that must pass. *(3)*
+- **Self-test:** an `assert` that the model adds under its own function. *(3)*
+- **Failure mix:** counting wrong answers by type: wrong result, crash, wrong name, broken syntax, timeout. *(2)*
+- **Function-only score:** a second grading that ignores the model's self-tests. It hardly changed anything. *(3)*
+
+### Scores and statistics
+
+- **Pass@1:** the share of single answers that pass every test. This is our main score. *(1)*
+- **Pass@k:** the chance that at least one of k answers passes. *(1)*
+- **Percentage point (pt):** the plain difference between two percentages. From 43.0% to 53.5% is 10.5 points. *(2)*
+- **Baseline:** the score before any change, which everything else is compared with. *(1)*
+- **Regression check:** running an old, easy test again to be sure nothing broke. *(2)*
+- **Saturated benchmark:** a test so easy that every model gets full marks. *(2)*
+- **Seed:** the number that fixes the randomness of a run. We use 42, 43 and 44. *(2)*
+- **Standard deviation:** how much results spread around their average. *(2)*
+- **Confidence interval (95% CI):** the range that probably holds the true value. If it includes zero, we don't claim a gain. *(2)*
+- **Paired bootstrap:** compare two models on the same tasks, resample those tasks thousands of times, and read off the interval. *(2)*
+- **p-value:** how surprising a result would be if there were no real difference. *(3)*
+- **Holm correction:** a stricter bar when you test several claims at once, because one of them may win by luck. *(3)*
+- **Diversity:** how many different programs the model writes for one task. Training lowered it. *(3)*
+
+### Fair experiments
+
+- **Train, dev and test sets:** for learning, for making choices, and for the final exam. *(1)*
+- **Held-out, frozen test set:** tasks kept away from training that nobody may edit, or tune on. *(1)*
+- **Hash and manifest:** a fingerprint of each file, and the list of them, to prove that nothing changed. *(2)*
+- **Data leakage:** test material that slips into training. We removed it by exact text, function name and shared phrases. *(2)*
+- **13-gram overlap:** 13 words in a row that appear in both sets, a sign of copied text. *(3)*
+- **Contamination:** the public tests may have been in the model's original training data. We can't rule it out, so we measure changes. *(3)*
+- **Pre-registration:** writing down what you will compare before you see any result. *(2)*
+- **Gate:** a measured go or no-go check before spending more GPU time. *(3)*
+- **Smoke test:** a very short run that shows whether something works, and how long the real one will take. *(2)*
+- **Ablation:** change one ingredient to see whether it matters. *(1)*
+- **Confound:** a second difference that spoils a comparison, such as thinking on for one model and off for the other. *(2)*
+- **Arm:** one version of the experiment. *(2)*
+- **Freeze:** recording all 22 trained models before opening the exam. *(3)*
+- **In and out of distribution (OOD):** a test like the training data, and one from a different source that shows whether a gain travels. *(1)*
+- **Transfer:** whether a skill carries over to such a test. *(2)*
+- **Forgetting:** getting worse at one skill while learning another. *(3)*
+- **Null result:** no measurable effect. Worth reporting anyway. *(2)*
+
+### The tests and datasets
+
+- **Toy tasks:** our 5,000 generated exercises, from four templates. *(1)*
+- **MBPP:** short, basic Python exercises with tests. *(1)*
+- **HumanEval:** 164 hand-written Python problems from OpenAI. *(2)*
+- **MBPP+ and HumanEval+:** the same kind of problems with many more tests, from the EvalPlus project. *(3)*
+- **OpenCodeInstruct:** a large public set of coding tasks. We trained on a sample of 2,000. *(3)*
+- **FinQA:** questions about company reports that need a calculation. *(3)*
+- **TAT-QA:** a second set of finance questions, used to check transfer. *(3)*
+- **Gold program:** FinQA's own recipe of calculation steps for each answer. *(3)*
+- **1% tolerance:** a finance answer counts if it is within 1% of the right number. *(3)*
+
+### The finance quiz we dropped
+
+- **Regulations B, V and Z:** US rules on fair lending, credit reports and loan disclosures. *(3)*
+- **Closed book:** answering from memory, with no text to look at. *(3)*
+- **Retrieval (RAG):** finding the right passage first and putting it in the prompt. *(3)*
+- **BM25:** classic keyword search, used here for retrieval. *(3)*
+- **Options-only filter:** drop a multiple-choice question if a model can guess the answer without the passage. It removed 437 of ours. *(3)*
+
+### Running on free GPUs
+
+- **T4 x2:** the two 16 GB graphics cards in a free Kaggle session. *(2)*
+- **GPU hour:** one hour of a Kaggle GPU session. Two jobs that share a session split its hours. *(2)*
+- **Points per GPU hour:** the gain divided by the cost, including data and tuning. *(2)*
+- **Offline wheels and cache:** packages and models downloaded once, so that later notebooks need no internet. *(2)*
+- **Budget guard:** code that measures the first steps and stops a run that would take too long. *(2)*
+- **Scoring twin:** a second notebook, without a GPU, that grades the answers. *(3)*
+- **Notebook generator:** a script that writes the notebooks, so that every run can be rebuilt. *(2)*
+
+### The short names in round 3
+
+- **B0 to B3:** the untrained 2B and 4B, with and without thinking. *(3)*
+- **S1, S2 and D1:** copying human solutions, the model's own passing answers, and the 4B's passing answers. *(3)*
+- **D2:** on-policy distillation, dropped. *(3)*
+- **P1:** DPO on pairs. *(3)*
+- **R1 and M1:** GRPO on all tasks, and on picked tasks. *(3)*
+- **C1:** D1 followed by GRPO, our best 2B. *(3)*
+- **F0 to F3:** finance. Untrained, templates, the 4B's explanations, and GRPO. *(3)*
+- **K0 to K3:** the regulation quiz, dropped. *(3)*
+
 ## History: v1 and the local prototype
 
 v2 is the second pass at this question.
